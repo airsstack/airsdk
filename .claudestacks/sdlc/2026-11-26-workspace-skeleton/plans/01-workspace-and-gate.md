@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-26
 built-on: ceb6c87f6888
 ---
@@ -329,3 +329,23 @@ Every intent line → the plan and task that own it (set-wide).
 | Non-goal: `book/`, `book-doctests`, pages workflow | 01 Architecture and Task 2 (no `book*` task, no `book-doctests` member), 02 Architecture (no `book` job, no `pages.yml`) |
 | Non-goal: crates.io publishing and the release workflow | 01 Task 1 (`publish = false`, no `[profile.dist]`), 02 Architecture (no release workflow) |
 | Non-goal: org profile and workspace README | 03 Architecture and Risks |
+
+## Review findings
+
+Reviewer, one round over Tasks 1–3 (cargo 1.94.1, cargo-make 0.37.24, cargo-deny 0.20.2). DoD re-run green, including `cargo make dod` with a fresh `CARGO_TARGET_DIR`.
+
+- 🟡 `deny.toml:38` — the licenses comment said "The permissive set used across airsstack's Rust projects"; false (airsl, buildl and agentstacks carry different lists). **Fixed:** reworded to "claudestacks' permissive set, kept so this policy matches it", the Task 3 wording. `cargo make deny` → exit 0, `advisories ok, bans ok, licenses ok, sources ok`; `grep -n "airsstack's Rust projects" deny.toml` → no output, exit 1.
+- 🟡 Task 3 drift on the same line (delivery widened the plan's wording). **Fixed** by the same reword.
+- 🔵 `Makefile.toml:21` — the comment copied from claudestacks says cargo-make re-runs each task per member ("five redundant full-workspace builds"); with one member, `default_to_workspace = true` instead descends into `airsdk-claude` and fails `Task "dod" not found`. The setting is right; the reason is inaccurate. **Open** — Task 2 prescribed a verbatim copy.
+- 🔵 `crates/airsdk-claude/src/lib.rs:1`, `:6-7` — describes a typed client the crate does not expose yet. **Open** — wording prescribed by Task 1.
+- 🔵 `crates/airsdk-claude/src/lib.rs:6` — the time qualifier "currently". **Open** — prescribed by Task 1.
+- 🔵 `crates/airsdk-claude/src/lib.rs:6` — responsibilities written as prose, not a bulleted list. **Open** — the crate has no items to list.
+
+## Deviations
+
+- 2026-11-26 — No commits in this run: the execute instruction did not ask for them, so every task's "Commit …" line was not executed; the changes are left in the working tree.
+- 2026-11-26 — Task 2 Proof `cargo make fmt` then `git diff --exit-code -- crates` assumes Task 1 was committed; with `crates/` untracked the diff is vacuous. Added: `find crates -type f -exec shasum {} + | sort` before and after `cargo make fmt` — identical (fmt rewrote nothing). Re-confirmed by the reviewer with sha256.
+- 2026-11-26 — Review ran once over Tasks 1–3 together instead of once per batch (batch A = Task 1, batch B = Tasks 2 ∥ 3).
+- 2026-11-26 — `cargo tree -d` prints `warning: nothing to print.` rather than nothing; exit 0, no duplicate versions.
+- 2026-11-26 — `cargo make dod-crate` with no argument exits 105 (cargo-make's wrapper code for the script's exit 1) and prints `usage: cargo make dod-crate <crate-name>`; the plan asked only for non-zero.
+- 2026-11-26 — The handoff session directory `.airsstack/` is not git-ignored and shows as untracked; it is outside this plan's scope and must be kept out of commits.

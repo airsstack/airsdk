@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-26
 depends-on: [01]
 built-on: ceb6c87f6888
@@ -119,3 +119,18 @@ fmt-check, clippy, doc, test, test-doc) exits 0 with zero warnings. Commit on br
 - `CLAUDE.md` agrees with `git ls-files` on the branch: every file it says exists is tracked, and
   every `cargo make` command its Commands block lists exits 0. (The block's
   `cargo test -p <crate> <path::to::test>` line is a template with no test to fill it yet.)
+
+## Review findings
+
+Reviewer, one round. `cargo make dod`, `cargo make dod-crate airsdk-claude`, `cargo make deny` re-run → exit 0. Proof greps: stale phrases → none; `published` invariant → 1; new line 26 → 1; new line 27 → 1; old lines → 0 and 0; `5:## Status: pre-code`; "How work is done" diff against `1576349` → exit 0. Every claim in the new text checked true against the working tree. No 🔴, no 🟡.
+
+- 🔵 `CLAUDE.md:7-8` — "whose only member, `crates/airsdk-claude`" holds only while `crates/*` matches one directory; nothing checks it. **Open** — the plan says the text is not a file inventory.
+- 🔵 `CLAUDE.md:48-49` — after the rewrap line 48 is 66 columns with the install command alone on line 49. **Open** — joining them exceeds 100 columns.
+- 🔵 whole change — reverting the three edits would fail nothing in the DoD or CI. **Open** — docs-only; the plan says "No Rust test".
+- 🔵 Task 1 Proof — `cargo make fmt` then `git diff --exit-code -- crates` proves nothing while `crates/` is untracked. **Addressed** by the coder's added checksum comparison (see Deviations); `fmt-check` in the passing dod also covers it.
+- 🔵 Task 1 — the plan cites the invariant at `:26-27`; after the status text grew by one line it sits at `CLAUDE.md:27-28`. **Open** — cosmetic; the greps quote the text, not the line.
+
+## Deviations
+
+- 2026-11-26 — No commits in this run: the execute instruction did not ask for them; the task's "Commit …" line was not executed. The plan's closing agreement with `git ls-files` can only hold after the author commits plan 01's files.
+- 2026-11-26 — `cargo make fmt` then `git diff --exit-code -- crates` is vacuous with `crates/` untracked. Added: `find crates -type f -exec shasum {} + | sort` before and after `cargo make fmt` — identical.
