@@ -62,6 +62,9 @@ no dist release is planned.
 
 ## How work is done
 
+- **The main thread is for discussion only.** Use it to think, discuss and answer questions about
+  progress. Delegate every concrete job — editing or writing files, running commands, probes,
+  builds, reviews — to subagents, and report their outcome back in the main thread.
 - Work goes through the `claudestacks-sdlc` chain (intent → design/spec → plan → execute), with
   files under `.claudestacks/sdlc/`. `/claudestacks-sdlc:status` shows the board. Read progress from
   the board, not from this file.
