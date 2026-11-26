@@ -1,0 +1,7 @@
+[toolchain]
+# Pinned to an exact patch release, not "stable". It matches `rust-version` in the workspace
+# manifest, so the MSRV claim is exercised by every ordinary build rather than asserted and never
+# checked.
+channel    = "1.94.1"
+components = ["rustfmt", "clippy"]
+profile    = "minimal"
