@@ -4,9 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status: pre-code
 
-The repo was created on 2026-11-20 and so far holds `README.md`, `LICENSE` and a Rust `.gitignore`.
-There is no Cargo workspace, no `Makefile.toml`, and no `.claudestacks/sdlc/` chain yet. The code
-that will move here still lives in its old homes:
+The repo was created on 2026-11-20. It now has a Cargo workspace whose only member,
+`crates/airsdk-claude`, is an empty, unpublished library with no SDK code. The cargo-make gate
+(`Makefile.toml`) and the cargo-deny policy (`deny.toml`) run against it. The code that will move
+here still lives in its old homes:
 
 ```text
 ../claudestacks/crates/airsclaude/   ──► crates/airsdk-claude/      (airsclaude 0.2.0 is on crates.io)
@@ -23,8 +24,8 @@ come later.
 
 - **Thin clients, not a framework.** No cross-provider abstraction, router, or agent loop. Each
   crate is a typed client for one provider.
-- **No crate depends on another airsdk crate.** Shared code is copied until real duplication
-  justifies a shared crate, and that is a decision to record first.
+- **No *published* crate depends on another airsdk crate.** Shared code is copied until real
+  duplication justifies a shared crate, and that is a decision to record first.
 - **Add a provider only when real work needs it,** and never wrap a provider that already has a
   maintained Rust SDK (AWS, for one). Integrate with it instead.
 - **Nothing is ambient.** A client reads only the keys and settings the caller passed or explicitly
@@ -44,7 +45,7 @@ come later.
 
 ## Commands
 
-None work yet. When the workspace exists, it uses the airsstack gate shared by every Rust project
+The workspace uses the airsstack gate shared by every Rust project
 (`cargo install --locked cargo-make cargo-deny`):
 
 ```bash
@@ -62,6 +63,9 @@ no dist release is planned.
 
 ## How work is done
 
+- **The main thread is for discussion only.** Use it to think, discuss and answer questions about
+  progress. Delegate every concrete job — editing or writing files, running commands, probes,
+  builds, reviews — to subagents, and report their outcome back in the main thread.
 - Work goes through the `claudestacks-sdlc` chain (intent → design/spec → plan → execute), with
   files under `.claudestacks/sdlc/`. `/claudestacks-sdlc:status` shows the board. Read progress from
   the board, not from this file.
