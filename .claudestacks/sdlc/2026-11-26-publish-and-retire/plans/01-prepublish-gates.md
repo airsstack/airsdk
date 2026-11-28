@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 built-on: 9b4563cf95ba
 ---
@@ -64,3 +64,18 @@ F4 guard (both tasks): if any gate fails after the flag flip, run `git checkout 
 - `! grep -q '^publish' crates/airsdk-claude/Cargo.toml` passes and `cargo metadata --format-version 1 --no-deps` exits 0 (flag open, workspace intact).
 - `cargo make dod`, `cargo make deny`, and `cargo publish --dry-run -p airsdk-claude` each exit 0, and the crate version reads `0.1.0`.
 - On any gate failure the tree is reverted clean per F4 and plan 02 does not start.
+
+---
+
+## Review findings (execute 2026-11-28, session 20261128-194851-79da)
+
+- fixed: none — no code defect; the one-line manifest removal matches task 1 exactly (reviewer conditional pass).
+- open: strict `cargo publish --dry-run -p airsdk-claude` exits 101 while the manifest edit is uncommitted; execute runs do not commit, so the task-1 commit named in the brief is still pending. Clears when the owner commits, then re-run the one strict dry-run command.
+- open: plan 02 not started — its `depends-on: [01]` is not `done`.
+- fixed: strict dry-run green on the committed tree (exit 0) — plan 01 done.
+
+## Deviations (execute 2026-11-28)
+
+- No `./.muse/agentstacks/sdlc/scripts/status.sh` board script exists in this repo (board lives in plan frontmatter); noted per execute rule and carried on.
+- Task-1 coder wrote its report to `02-task1-coder-report.md` instead of the assigned `04-core-coder-t1.md`; verdict carried in summary, harmless.
+- Gate evidence used `cargo publish --dry-run --allow-dirty` (exit 0) as a stand-in on the uncommitted tree; the plan-named strict command is re-run after the commit. `cargo make dod` exit 0, `cargo make deny` exit 0, `cargo metadata` version `0.1.0` all observed on tree `d7264c1` + uncommitted flag removal.
