@@ -3,15 +3,15 @@
 **Thin, provider-specific Rust SDKs for the services an agentic software factory talks to: model
 providers first, cloud and infrastructure providers later.**
 
-> **Status: planned.** There is no code here yet. The SDKs below still live in their current repos
-> until they move.
+> **Status: active.** `airsdk-claude` 0.1.0 is published on crates.io with [the airsdk book](https://airsstack.github.io/airsdk/) as its guide.
+> `airsdk-openrouter` still lives in its current repo until it moves.
 
 Each SDK is its own crate, named `airsdk-<provider>`. Pick only the providers you use; no crate
 depends on another.
 
 | Crate | Provider | Status | Today |
 |---|---|---|---|
-| `airsdk-claude` | Anthropic Claude: the Messages API, and an Agent SDK client that drives the `claude` CLI | Moving here | [`airsclaude`](https://github.com/airsstack/claudestacks/tree/main/crates/airsclaude) 0.2.0 on crates.io |
+| `airsdk-claude` | Anthropic Claude: the Messages API, and an Agent SDK client that drives the `claude` CLI | Here — [0.1.0](https://crates.io/crates/airsdk-claude) | `airsclaude` retired; [book](https://airsstack.github.io/airsdk/) |
 | `airsdk-openrouter` | OpenRouter: one client, many models | Moving here | [`openrouter-rs`](https://github.com/airsstack/openrouter-rs) (unpublished) |
 | `airsdk-<next>` | The next provider real work needs | Planned | — |
 
@@ -40,7 +40,7 @@ instead of writing another one.
 crates.io can't rename a crate, so each move publishes under the new name first:
 
 ```text
-airsclaude    ──► publish airsdk-claude ──► deprecate or delete airsclaude
+airsclaude    ──► published airsdk-claude 0.1.0 ──► airsclaude deleted (done)
 openrouter-rs ──► publish airsdk-openrouter (the openrouter-rs name on crates.io belongs to someone else)
 ```
 
