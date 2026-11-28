@@ -1,5 +1,5 @@
 ---
-status: draft
+status: done
 created: 2026-11-26
 milestone: foundation/01
 ---

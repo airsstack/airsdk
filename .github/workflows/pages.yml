@@ -1,0 +1,59 @@
+name: Book
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "book/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+# Pages deploys need these; `contents: read` is the checkout minimum.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; queued runs wait rather than supersede.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build book
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      # Pinned to match the local toolchain contract: mdbook 0.4.52 with
+      # mdbook-mermaid 0.16.2. The kept [preprocessor.mermaid] wiring in
+      # book/book.toml makes `mdbook build` error out if the preprocessor
+      # binary is absent, so a missing install fails loudly instead of
+      # shipping pages with diagrams silently unrendered.
+      - name: Install mdbook@0.4.52 and mdbook-mermaid@0.16.2
+        run: |
+          cargo install --locked mdbook --version 0.4.52
+          cargo install --locked mdbook-mermaid --version 0.16.2
+
+      - name: Build book/
+        run: mdbook build book/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: book/book/
+
+  deploy:
+    name: Deploy to Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-26
 ---
 
@@ -23,3 +23,10 @@ its README points to the new crate.
 - `airsdk-openrouter` and any openrouter-rs code or docs.
 - Archiving claudestacks.
 - Messages API or Agent SDK features that airsclaude 0.2.0 does not already have.
+
+## Chains complete
+
+All four foundation/01 chains closed with intent `done` and every plan `done`:
+workspace-skeleton, move-airsdk-claude, book, and publish-and-retire (last closed
+2026-11-28: airsdk-claude 0.1.0 published, airsclaude 0.1.0/0.2.0 yanked then
+deleted — API 404 confirmed).
