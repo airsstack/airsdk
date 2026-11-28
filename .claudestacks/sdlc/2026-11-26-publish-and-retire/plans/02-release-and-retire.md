@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 depends-on: [01]
 built-on: 9b4563cf95ba
@@ -72,3 +72,14 @@ F2 rule and fallback: if the delete fails after the full yank, the crate sits ya
 - `GET /api/v1/crates/airsdk-claude` shows 0.1.0 installable; `GET /api/v1/crates/airsclaude` returns 404.
 - Per-version yank proofs (`yank_010_done`, `yank_020_done`) both held before the delete ran (F1); visibility proof (`api_visibility_010`) held before any yank (F3).
 - On a failed delete the end state is yanked-but-present with a later retry scheduled, never an un-yank (F2); on any pre-publish gate failure the tree is reverted clean and no registry command runs (F4).
+
+## Review findings
+
+- Task 1 — `cargo publish -p airsdk-claude` exited 0 (owner run); fresh API showed airsdk-claude 0.1.0 live, published 2026-11-28T14:22:48Z by rstlix0x0.
+- Task 2 — airsclaude 0.1.0 and 0.2.0 both reported yanked:true, yank actions 2026-11-28T14:24Z by rstlix0x0.
+- Task 3 — fresh `curl -A airsdk-verification/1.0 https://crates.io/api/v1/crates/airsclaude` returns HTTP 404 (delete confirmed).
+
+## Deviations
+
+- An earlier fetch of the airsclaude API hit a stale cache; the delete confirmation above comes from a fresh fetch with an explicit `User-Agent` (`airsdk-verification/1.0`).
+- No board status.sh script exists in this repo, so no board script was updated; chain status is recorded via these frontmatter flips only.
