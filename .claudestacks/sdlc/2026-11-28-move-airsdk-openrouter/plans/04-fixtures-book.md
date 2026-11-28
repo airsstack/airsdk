@@ -47,7 +47,7 @@ crates/book-doctests/src/lib.rs                      — modify: transcribe port
 
 **Files:** Modify `crates/book-doctests/src/lib.rs` — append transcriptions of the ported chapters' Rust blocks under the `lib.rs:1-17` contract (`no_run` compiles-only, plain runs keyless with no network, failures fixed in chapter or SDK).
 
-**Change:** Every ported Rust block compiles against `airsdk-openrouter` on a keyless machine.
+**Change:** Every ported Rust block compiles against `airsdk-openrouter` on a keyless machine. Every block that touches the API is transcribed `no_run`; only offline snippets run plain — no key exists.
 
 **Proof:** written first, seen failing, then passing — `book_doctests_openrouter` — `cargo test -p book-doctests` passes including the new transcriptions.
 
