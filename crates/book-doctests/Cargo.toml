@@ -17,6 +17,7 @@ path = "src/lib.rs"
 
 [dev-dependencies]
 airsdk-claude = { version = "0.1.0", path = "../airsdk-claude" }
+airsdk-openrouter = { version = "0.1.0", path = "../airsdk-openrouter" }
 async-trait = { workspace = true }
 futures-core = { workspace = true }
 futures-util = { workspace = true }

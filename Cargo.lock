@@ -148,6 +148,7 @@ name = "book-doctests"
 version = "0.1.0"
 dependencies = [
  "airsdk-claude",
+ "airsdk-openrouter",
  "async-trait",
  "futures-core",
  "futures-util",
