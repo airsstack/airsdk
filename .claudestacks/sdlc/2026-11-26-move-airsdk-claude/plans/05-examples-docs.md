@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 depends-on: [02]
 built-on: 076f129e8f20
@@ -63,3 +63,14 @@ crates/airsdk-claude/CHANGELOG.md   — create: restarts with a 0.1.0 entry noti
 ## Proof
 
 - All 25 `[[example]]` targets resolve and compile under `--all-targets`; `docs/` holds the §2 set; book files untouched; tarball `exclude` still covers `docs/` and the renamed testchild path.
+
+## Review findings
+
+- core-reviewer over the 04+05 diff: PASS, `blocking:` empty — no fix round (same review as plan 04).
+- 25 examples (11 messages + 14 agent) with 25 `[[example]]` targets and per-dir READMEs, all renamed; `cargo build -p airsdk-claude --examples` exit 0.
+- `docs/` holds exactly the planned set; `README.md` prose/links re-homed to `github.com/airsstack/airsdk`; `CHANGELOG.md` opens with the `0.1.0` provenance entry and no older history; `grep -rni airsclaude` over docs/README/CHANGELOG empty; `ANTHROPIC_API_KEY` provider surface intact.
+
+## Deviations
+
+- 2026-11-28: board row at start read `plan 05 approved` (clean); carried on per the execute rule. No commits created: the `feat(airsdk-claude): ...` commits named in Tasks 1–2 were skipped per the run instruction (do not commit/push); changes stay uncommitted in the working tree.
+- 2026-11-28: book-site links keep the old host with slugs renamed (new book URL not yet known from the book chain); left in §3-rule form per the plan's Risks, never guessed — the book chain owns the re-homing.
