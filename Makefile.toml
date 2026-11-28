@@ -116,6 +116,20 @@ description = "Rewrite formatting in place"
 command = "cargo"
 args = ["fmt", "--all"]
 
+# ---------------------------------------------------------------------------
+# Cross-crate consistency
+# ---------------------------------------------------------------------------
+
+[tasks.transport-drift]
+category = "Development"
+description = "Fail when the two src/transport copies drift beyond the crate rename (ADR 0001)"
+# The script diffs both transport dirs after placeholder substitution and runs
+# from the workspace root, so local and CI execute one code path. Not a `dod`
+# dependency: the Definition of Done is the five steps the guideline skill
+# owns; CI runs this check as its own step after them.
+command = "sh"
+args = ["scripts/check-transport-drift.sh"]
+
 [tasks.dod-crate]
 category = "Development"
 description = "The gate scoped to one crate: cargo make dod-crate airsdk-claude"
