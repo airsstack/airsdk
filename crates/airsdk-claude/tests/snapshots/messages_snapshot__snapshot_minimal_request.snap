@@ -1,0 +1,14 @@
+---
+source: crates/airsdk-claude/tests/messages_snapshot.rs
+expression: json
+---
+{
+  "model": "claude-sonnet-4-5",
+  "max_tokens": 64,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hi"
+    }
+  ]
+}

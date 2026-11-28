@@ -28,7 +28,9 @@ feature-depth = 1
 # Everything the database reports is a failure. Suppressions are per-advisory
 # and belong here with a note saying why the exposure does not apply, never as
 # a blanket severity threshold.
-ignore = []
+ignore = [
+    { id = "RUSTSEC-2024-0436", reason = "`paste` is unmaintained rather than vulnerable, and the advisory itself says no safe upgrade exists. It arrives only through `ratatui`, a dev-dependency used by the airsclaude agent-console example, so it is absent from every published artifact and from anything a caller links. Revisit when ratatui drops it." },
+]
 
 # ---------------------------------------------------------------------------
 # Licenses
@@ -63,8 +65,10 @@ ignore = false
 # ---------------------------------------------------------------------------
 
 [bans]
-# Duplicates are denied rather than warned. The `skip` list below is empty, so
-# any duplicate fails until it is added there with a reason.
+# Duplicates are denied rather than warned so a second copy of a crate has to
+# be acknowledged here. The `skip` list below is the set that exists today —
+# it freezes the current state, so a *new* duplicate fails even though the
+# known one passes.
 multiple-versions = "deny"
 # No `version = "*"` dependencies.
 wildcards = "deny"
@@ -73,7 +77,12 @@ workspace-default-features = "allow"
 external-default-features = "allow"
 allow = []
 deny = []
-skip = []
+# Duplicates present in the current lock file. Each is a transitive crate the
+# workspace does not name directly; the extra copy disappears when whichever
+# dependency pins it catches up.
+skip = [
+    { crate = "syn@3.0.10", reason = "Most of the graph has moved to syn 3 (serde_derive, thiserror-impl, tokio-macros, futures-macro, async-trait 0.1.92 locked from the workspace `0.1.89` caret requirement, and others), while mockall_derive, strum_macros (via the ratatui dev-dependency), and tracing-attributes remain on syn 2. Nothing the workspace declares can reconcile them; the duplicate disappears when those stragglers release syn-3-compatible versions." },
+]
 skip-tree = []
 
 # ---------------------------------------------------------------------------

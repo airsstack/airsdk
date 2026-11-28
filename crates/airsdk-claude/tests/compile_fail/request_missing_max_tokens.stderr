@@ -1,0 +1,13 @@
+error[E0599]: no method named `build` found for struct `MessageRequestBuilder<airsdk_claude::messages::request::Present, airsdk_claude::messages::request::Missing>` in the current scope
+ --> tests/compile_fail/request_missing_max_tokens.rs:4:10
+  |
+2 |       let _req = airsdk_claude::messages::MessageRequest::builder()
+  |  ________________-
+3 | |         .model(airsdk_claude::types::ModelId::claude_sonnet_4_5())
+4 | |         .build();
+  | |         -^^^^^ method not found in `MessageRequestBuilder<airsdk_claude::messages::request::Present, airsdk_claude::messages::request::Missing>`
+  | |_________|
+  |
+  |
+  = note: the method was found for
+          - `MessageRequestBuilder<airsdk_claude::messages::request::Present, airsdk_claude::messages::request::Present>`

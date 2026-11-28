@@ -1,0 +1,8 @@
+error[E0599]: no method named `build` found for struct `ClientBuilder<airsdk_claude::Missing, ReqwestTransport>` in the current scope
+ --> tests/compile_fail/builder_missing_api_key.rs:5:55
+  |
+5 |     let _ = airsdk_claude::Client::builder().unwrap().build();
+  |                                                       ^^^^^ method not found in `ClientBuilder<airsdk_claude::Missing, ReqwestTransport>`
+  |
+  = note: the method was found for
+          - `ClientBuilder<airsdk_claude::Present, T>`
