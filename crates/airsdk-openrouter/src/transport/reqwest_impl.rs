@@ -46,7 +46,7 @@ impl ReqwestTransport {
             .map_err(|e| TransportError::Build(e.to_string()))
     }
 
-    /// Construct a transport with a default `openrouter-rs-transport/<version>` UA.
+    /// Construct a transport with a default `airsdk-openrouter-transport/<version>` UA.
     ///
     /// # Errors
     /// Returns [`TransportError::Build`] when the underlying `reqwest::Client`
@@ -232,10 +232,8 @@ mod tests {
         assert!(ReqwestTransport::try_new_with_user_agent("test-agent/0.0.0").is_ok());
     }
 
-    /// The default UA is built from `CARGO_PKG_NAME`, so it cannot go stale on
-    /// a rename. This pins the other half — that the name it produces is the
-    /// one `try_new`'s doc comment and `docs/reference/client-and-config.md`
-    /// promise a caller will see on the wire.
+    /// The default UA is built from `CARGO_PKG_NAME`, so it cannot go stale on a rename. This pins the other half — that the name it produces is the
+    /// one `try_new`'s doc comment promises a caller will see on the wire.
     #[test]
     fn default_user_agent_names_this_crate() {
         let ua = concat!(
@@ -244,8 +242,8 @@ mod tests {
             env!("CARGO_PKG_VERSION")
         );
         assert!(
-            ua.starts_with("openrouter-rs-transport/"),
-            "default UA is `{ua}`, but the docs promise `openrouter-rs-transport/<version>`"
+            ua.starts_with("airsdk-openrouter-transport/"),
+            "default UA is `{ua}`, but the docs promise `airsdk-openrouter-transport/<version>`"
         );
     }
 
