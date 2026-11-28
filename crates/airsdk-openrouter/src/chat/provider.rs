@@ -1,4 +1,4 @@
-//! Provider routing-preference types for the OpenRouter chat API.
+//! Provider routing-preference types for the `OpenRouter` chat API.
 //!
 //! Exists as its own file to keep provider-routing types separate from tool
 //! definitions, response-format types, and message types, which evolve
@@ -28,7 +28,7 @@ use crate::types::{Price, ProviderSlug};
 // Boolean-flag enums
 // ---------------------------------------------------------------------------
 
-/// Controls whether OpenRouter may fall back to other providers.
+/// Controls whether `OpenRouter` may fall back to other providers.
 ///
 /// Serializes to a bare JSON bool: `Allow` → `true`, `Deny` → `false`.
 /// When the field is omitted the API defaults to `true` (fallbacks allowed).
@@ -36,7 +36,7 @@ use crate::types::{Price, ProviderSlug};
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::FallbackPolicy;
+/// use airsdk_openrouter::chat::FallbackPolicy;
 ///
 /// assert!(FallbackPolicy::Allow.as_bool());
 /// assert!(!FallbackPolicy::Deny.as_bool());
@@ -73,7 +73,7 @@ impl Serialize for FallbackPolicy {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::ParameterRequirement;
+/// use airsdk_openrouter::chat::ParameterRequirement;
 ///
 /// assert!(ParameterRequirement::Required.as_bool());
 /// assert!(!ParameterRequirement::Optional.as_bool());
@@ -108,7 +108,7 @@ impl Serialize for ParameterRequirement {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::ZeroDataRetention;
+/// use airsdk_openrouter::chat::ZeroDataRetention;
 ///
 /// assert!(ZeroDataRetention::Enabled.as_bool());
 /// assert!(!ZeroDataRetention::Disabled.as_bool());
@@ -147,7 +147,7 @@ impl Serialize for ZeroDataRetention {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::DataCollection;
+/// use airsdk_openrouter::chat::DataCollection;
 ///
 /// assert_eq!(
 ///     serde_json::to_value(DataCollection::Allow).unwrap(),
@@ -167,7 +167,7 @@ pub enum DataCollection {
     Deny,
 }
 
-/// The criterion by which OpenRouter sorts eligible providers.
+/// The criterion by which `OpenRouter` sorts eligible providers.
 ///
 /// Serializes to its lowercase wire token. The object form (`{by, partition}`)
 /// is not supported; use the string variants only.
@@ -175,7 +175,7 @@ pub enum DataCollection {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::ProviderSort;
+/// use airsdk_openrouter::chat::ProviderSort;
 ///
 /// assert_eq!(
 ///     serde_json::to_value(ProviderSort::Price).unwrap(),
@@ -206,7 +206,7 @@ pub enum ProviderSort {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::Quantization;
+/// use airsdk_openrouter::chat::Quantization;
 ///
 /// assert_eq!(
 ///     serde_json::to_value(Quantization::Int4).unwrap(),
@@ -264,7 +264,7 @@ pub enum Quantization {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::ThroughputFloor;
+/// use airsdk_openrouter::chat::ThroughputFloor;
 ///
 /// let t = ThroughputFloor::new(50.0).expect("valid");
 /// assert_eq!(serde_json::to_value(t).unwrap(), serde_json::json!(50.0));
@@ -315,7 +315,7 @@ impl ThroughputFloor {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::LatencyCeiling;
+/// use airsdk_openrouter::chat::LatencyCeiling;
 ///
 /// let l = LatencyCeiling::new(1.5).expect("valid");
 /// assert_eq!(serde_json::to_value(l).unwrap(), serde_json::json!(1.5));
@@ -374,8 +374,8 @@ impl LatencyCeiling {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::MaxPrice;
-/// use openrouter_rs::types::Price;
+/// use airsdk_openrouter::chat::MaxPrice;
+/// use airsdk_openrouter::types::Price;
 ///
 /// let mut mp = MaxPrice::new();
 /// mp.prompt = Some(Price::new(1.0).unwrap());
@@ -423,7 +423,7 @@ impl MaxPrice {
 
 /// Routing preferences for the `"provider"` request-body field.
 ///
-/// Controls which model providers OpenRouter routes to and how it selects
+/// Controls which model providers `OpenRouter` routes to and how it selects
 /// among them. All fields are optional; unset fields inherit API defaults.
 ///
 /// Build with [`ProviderPreferences::builder`].
@@ -431,7 +431,7 @@ impl MaxPrice {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::{FallbackPolicy, ProviderPreferences, ProviderSort};
+/// use airsdk_openrouter::chat::{FallbackPolicy, ProviderPreferences, ProviderSort};
 ///
 /// // Empty preferences serializes to an empty object.
 /// let prefs = ProviderPreferences::builder().build();
@@ -501,11 +501,11 @@ impl ProviderPreferences {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::{
+/// use airsdk_openrouter::chat::{
 ///     DataCollection, FallbackPolicy, ProviderPreferences, ProviderSort, Quantization,
 ///     ZeroDataRetention,
 /// };
-/// use openrouter_rs::types::ProviderSlug;
+/// use airsdk_openrouter::types::ProviderSlug;
 ///
 /// let prefs = ProviderPreferences::builder()
 ///     .order(vec![ProviderSlug::new("openai").unwrap()])

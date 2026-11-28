@@ -1,7 +1,7 @@
 //! Bounded numeric newtypes for chat-completion sampling parameters.
 //!
 //! Each type validates its range at construction so request-building code
-//! trusts the bound without re-checking. Ranges follow the OpenRouter
+//! trusts the bound without re-checking. Ranges follow the `OpenRouter`
 //! OpenAI-compatible chat-completions contract.
 //!
 //! Responsibilities:
@@ -21,7 +21,7 @@ fn in_range(n: f32, lo: f32, hi: f32) -> bool {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::types::MaxTokens;
+/// use airsdk_openrouter::types::MaxTokens;
 /// assert_eq!(MaxTokens::new(1024).expect("non-zero").get(), 1024);
 /// assert!(MaxTokens::new(0).is_err());
 /// ```
@@ -57,7 +57,7 @@ impl MaxTokens {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::types::Temperature;
+/// use airsdk_openrouter::types::Temperature;
 /// assert!(Temperature::new(0.7).is_ok());
 /// assert!(Temperature::new(2.5).is_err());
 /// assert!(Temperature::new(f32::NAN).is_err());
@@ -95,7 +95,7 @@ impl Temperature {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::types::TopP;
+/// use airsdk_openrouter::types::TopP;
 /// assert!(TopP::new(0.9).is_ok());
 /// assert!(TopP::new(1.5).is_err());
 /// ```
@@ -132,7 +132,7 @@ impl TopP {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::types::TopK;
+/// use airsdk_openrouter::types::TopK;
 /// assert_eq!(TopK::new(40).get(), 40);
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
@@ -157,7 +157,7 @@ impl TopK {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::types::Seed;
+/// use airsdk_openrouter::types::Seed;
 /// assert_eq!(Seed::new(12345).get(), 12345);
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
@@ -182,7 +182,7 @@ impl Seed {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::types::FrequencyPenalty;
+/// use airsdk_openrouter::types::FrequencyPenalty;
 /// assert!(FrequencyPenalty::new(0.5).is_ok());
 /// assert!(FrequencyPenalty::new(3.0).is_err());
 /// ```
@@ -219,7 +219,7 @@ impl FrequencyPenalty {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::types::PresencePenalty;
+/// use airsdk_openrouter::types::PresencePenalty;
 /// assert!(PresencePenalty::new(-1.0).is_ok());
 /// assert!(PresencePenalty::new(-2.5).is_err());
 /// ```
@@ -256,7 +256,7 @@ impl PresencePenalty {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::types::RepetitionPenalty;
+/// use airsdk_openrouter::types::RepetitionPenalty;
 /// assert!(RepetitionPenalty::new(1.1).is_ok());
 /// assert!(RepetitionPenalty::new(2.5).is_err());
 /// ```

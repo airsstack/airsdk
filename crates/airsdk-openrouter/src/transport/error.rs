@@ -15,7 +15,7 @@ use std::time::Duration;
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::transport::TransportError;
+/// use airsdk_openrouter::transport::TransportError;
 /// use std::time::Duration;
 ///
 /// assert!(TransportError::Network("connection refused".into()).is_retryable());

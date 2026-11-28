@@ -16,7 +16,7 @@
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::CacheStatus;
+/// use airsdk_openrouter::chat::CacheStatus;
 /// assert_eq!(CacheStatus::from_header_value("HIT"), CacheStatus::Hit);
 /// assert_eq!(CacheStatus::from_header_value("MISS"), CacheStatus::Miss);
 /// assert_eq!(CacheStatus::from_header_value("anything-else"), CacheStatus::Miss);

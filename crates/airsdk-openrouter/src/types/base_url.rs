@@ -1,4 +1,4 @@
-//! Validated base-URL newtype for the OpenRouter API endpoint.
+//! Validated base-URL newtype for the `OpenRouter` API endpoint.
 //!
 //! Exists so the SDK never carries a raw `url::Url` on its public surface:
 //! re-exporting the `url` crate's type would make every `url` version bump a
@@ -21,13 +21,13 @@ use std::fmt;
 /// Construct via [`BaseUrl::parse`], which accepts only `http` and `https`
 /// schemes. `http` is permitted so callers can target a local proxy or a test
 /// server (for example `http://127.0.0.1:8080`); schemes such as `file`,
-/// `data`, or `ftp` are rejected. The OpenRouter production endpoint is
+/// `data`, or `ftp` are rejected. The `OpenRouter` production endpoint is
 /// `https://openrouter.ai/api/v1`.
 ///
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::types::BaseUrl;
+/// use airsdk_openrouter::types::BaseUrl;
 /// let base = BaseUrl::parse("https://openrouter.ai/api/v1").expect("valid https URL");
 /// assert_eq!(base.as_str(), "https://openrouter.ai/api/v1");
 /// ```
@@ -57,7 +57,7 @@ impl BaseUrl {
     /// # Examples
     ///
     /// ```
-    /// use openrouter_rs::types::{BaseUrl, InvalidBaseUrl};
+    /// use airsdk_openrouter::types::{BaseUrl, InvalidBaseUrl};
     /// assert!(BaseUrl::parse("http://127.0.0.1:8080").is_ok());
     /// let err = BaseUrl::parse("ftp://example.com").unwrap_err();
     /// assert!(matches!(err, InvalidBaseUrl::UnsupportedScheme(_)));

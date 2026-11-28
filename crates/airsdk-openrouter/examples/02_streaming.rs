@@ -8,8 +8,8 @@
 
 use std::io::Write;
 
+use airsdk_openrouter::prelude::*;
 use futures_util::StreamExt;
-use openrouter_rs::prelude::*;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

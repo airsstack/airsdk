@@ -28,8 +28,8 @@ use crate::types::{
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::{ChatRequest, Message};
-/// use openrouter_rs::types::ModelId;
+/// use airsdk_openrouter::chat::{ChatRequest, Message};
+/// use airsdk_openrouter::types::ModelId;
 ///
 /// let req = ChatRequest::builder()
 ///     .model(ModelId::custom("openai/gpt-4o").unwrap())

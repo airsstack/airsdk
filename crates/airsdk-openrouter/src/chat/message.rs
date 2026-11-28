@@ -25,7 +25,7 @@ use crate::types::ToolCallId;
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::Role;
+/// use airsdk_openrouter::chat::Role;
 /// assert_eq!(serde_json::to_string(&Role::Assistant).unwrap(), "\"assistant\"");
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -49,7 +49,7 @@ pub enum Role {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::MessageContent;
+/// use airsdk_openrouter::chat::MessageContent;
 /// let c: MessageContent = "hello".into();
 /// assert_eq!(serde_json::to_value(&c).unwrap(), serde_json::json!("hello"));
 /// ```
@@ -88,7 +88,7 @@ impl From<Vec<ContentPart>> for MessageContent {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::ContentPart;
+/// use airsdk_openrouter::chat::ContentPart;
 /// let part = ContentPart::text("hi");
 /// assert_eq!(
 ///     serde_json::to_value(&part).unwrap(),
@@ -141,7 +141,7 @@ impl ContentPart {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::Message;
+/// use airsdk_openrouter::chat::Message;
 /// let m = Message::user("what is 2 + 2?");
 /// assert_eq!(
 ///     serde_json::to_value(&m).unwrap(),
@@ -208,8 +208,8 @@ impl Message {
     /// # Examples
     ///
     /// ```
-    /// use openrouter_rs::chat::{FunctionCall, Message, ToolCall, ToolType};
-    /// use openrouter_rs::types::ToolCallId;
+    /// use airsdk_openrouter::chat::{FunctionCall, Message, ToolCall, ToolType};
+    /// use airsdk_openrouter::types::ToolCallId;
     ///
     /// let tc = ToolCall {
     ///     id: ToolCallId::new("call_abc").unwrap(),
@@ -241,8 +241,8 @@ impl Message {
     /// # Examples
     ///
     /// ```
-    /// use openrouter_rs::chat::Message;
-    /// use openrouter_rs::types::ToolCallId;
+    /// use airsdk_openrouter::chat::Message;
+    /// use airsdk_openrouter::types::ToolCallId;
     ///
     /// let id = ToolCallId::new("call_abc").unwrap();
     /// let m = Message::tool_result(id, "42 degrees");

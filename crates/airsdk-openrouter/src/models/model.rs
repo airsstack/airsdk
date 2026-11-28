@@ -49,7 +49,7 @@ pub struct Pricing {
 /// v0 subset. Unknown fields are silently ignored on decode (serde default).
 #[derive(Debug, Clone, PartialEq, Eq, serde::Deserialize)]
 pub struct Model {
-    /// OpenRouter model identifier (e.g. `anthropic/claude-sonnet-4-5`).
+    /// `OpenRouter` model identifier (e.g. `anthropic/claude-sonnet-4-5`).
     pub id: ModelId,
     /// Human-readable model name.
     pub name: String,

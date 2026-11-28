@@ -1,15 +1,15 @@
-//! Unofficial Rust SDK for the OpenRouter API.
+//! Unofficial Rust SDK for the `OpenRouter` API.
 //!
-//! [OpenRouter](https://openrouter.ai) is a unified, OpenAI-compatible gateway
+//! [`OpenRouter`](https://openrouter.ai) is a unified, OpenAI-compatible gateway
 //! that routes chat-completion requests across many model providers behind a
 //! single API and a single API key. This crate targets that API from Rust.
 //!
-//! This crate is not affiliated with OpenRouter.
+//! This crate is not affiliated with `OpenRouter`.
 //!
 //! # Quick start
 //!
 //! ```no_run
-//! use openrouter_rs::prelude::*;
+//! use airsdk_openrouter::prelude::*;
 //!
 //! # async fn run() -> Result<(), Box<dyn std::error::Error>> {
 //! let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;

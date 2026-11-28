@@ -21,7 +21,7 @@ use std::str::FromStr;
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::types::ToolCallId;
+/// use airsdk_openrouter::types::ToolCallId;
 ///
 /// let id = ToolCallId::new("call_abc123").expect("non-empty id");
 /// assert_eq!(id.as_str(), "call_abc123");

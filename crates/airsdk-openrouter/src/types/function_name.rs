@@ -1,7 +1,7 @@
 //! Validated function-name newtype for tool definitions.
 //!
 //! Exists as its own file to enforce the name-character and length constraints
-//! the OpenRouter API imposes on tool function names at construction time, so
+//! the `OpenRouter` API imposes on tool function names at construction time, so
 //! downstream code never re-checks the invariant.
 //!
 //! Responsibilities:
@@ -13,14 +13,14 @@
 use std::fmt;
 use std::str::FromStr;
 
-/// A validated tool function name accepted by the OpenRouter chat API.
+/// A validated tool function name accepted by the `OpenRouter` chat API.
 ///
 /// The API restricts names to `[A-Za-z0-9_-]`, between 1 and 64 characters.
 ///
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::types::FunctionName;
+/// use airsdk_openrouter::types::FunctionName;
 ///
 /// let name = FunctionName::new("search_books").expect("valid name");
 /// assert_eq!(name.as_str(), "search_books");

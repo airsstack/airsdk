@@ -19,7 +19,7 @@ use crate::transport::error::TransportError;
 /// # Examples
 ///
 /// ```no_run
-/// use openrouter_rs::transport::BodyStream;
+/// use airsdk_openrouter::transport::BodyStream;
 /// fn takes_stream(_s: BodyStream) {
 ///     // obtained from HttpTransport::send
 /// }

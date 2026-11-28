@@ -20,7 +20,7 @@ use crate::transport::error::TransportError;
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::transport::ReqwestTransport;
+/// use airsdk_openrouter::transport::ReqwestTransport;
 /// let transport = ReqwestTransport::try_new().expect("transport built");
 /// ```
 #[derive(Debug, Clone)]
@@ -67,7 +67,7 @@ impl ReqwestTransport {
     /// # Examples
     ///
     /// ```
-    /// use openrouter_rs::transport::ReqwestTransport;
+    /// use airsdk_openrouter::transport::ReqwestTransport;
     /// let transport = ReqwestTransport::from_client(reqwest::Client::new());
     /// ```
     #[must_use]

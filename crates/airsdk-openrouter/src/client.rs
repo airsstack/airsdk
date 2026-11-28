@@ -138,8 +138,8 @@ impl Client<ReqwestTransport> {
     /// # Examples
     ///
     /// ```no_run
-    /// use openrouter_rs::Client;
-    /// use openrouter_rs::types::ApiKey;
+    /// use airsdk_openrouter::Client;
+    /// use airsdk_openrouter::types::ApiKey;
     ///
     /// # fn main() -> Result<(), Box<dyn std::error::Error>> {
     /// let client = Client::builder()?
@@ -154,7 +154,7 @@ impl Client<ReqwestTransport> {
         crate::error::BuildError,
     > {
         let transport = ReqwestTransport::try_new_with_user_agent(concat!(
-            "openrouter-rs/",
+            "airsdk-openrouter/",
             env!("CARGO_PKG_VERSION")
         ))
         .map_err(|e| crate::error::BuildError::Transport(e.to_string()))?;

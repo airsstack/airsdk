@@ -20,7 +20,7 @@
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::types::Price;
+/// use airsdk_openrouter::types::Price;
 ///
 /// let p = Price::new(0.0).expect("zero is valid");
 /// assert_eq!(p.get(), 0.0);

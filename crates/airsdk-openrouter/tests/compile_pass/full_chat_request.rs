@@ -1,5 +1,5 @@
-use openrouter_rs::chat::{ChatRequest, Message};
-use openrouter_rs::types::ModelId;
+use airsdk_openrouter::chat::{ChatRequest, Message};
+use airsdk_openrouter::types::ModelId;
 
 fn main() {
     let _ = ChatRequest::builder()

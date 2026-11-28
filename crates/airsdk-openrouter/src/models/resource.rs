@@ -37,9 +37,9 @@ const MODELS_PATH: &str = "models";
 /// # Examples
 ///
 /// ```no_run
-/// # async fn example() -> Result<(), openrouter_rs::error::Error> {
-/// use openrouter_rs::Client;
-/// use openrouter_rs::types::ApiKey;
+/// # async fn example() -> Result<(), airsdk_openrouter::error::Error> {
+/// use airsdk_openrouter::Client;
+/// use airsdk_openrouter::types::ApiKey;
 ///
 /// let client = Client::builder()?
 ///     .api_key(ApiKey::new("sk-or-v1-...").unwrap())

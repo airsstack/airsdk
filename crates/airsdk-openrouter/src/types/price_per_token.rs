@@ -28,7 +28,7 @@ use std::fmt;
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::types::PricePerToken;
+/// use airsdk_openrouter::types::PricePerToken;
 ///
 /// let p = PricePerToken::new("0.0000003").expect("valid decimal");
 /// assert_eq!(p.as_str(), "0.0000003");

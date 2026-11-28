@@ -28,7 +28,7 @@ use crate::types::SchemaName;
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::SchemaStrictness;
+/// use airsdk_openrouter::chat::SchemaStrictness;
 ///
 /// assert!(SchemaStrictness::Strict.as_bool());
 /// assert!(!SchemaStrictness::Lenient.as_bool());
@@ -54,8 +54,8 @@ impl SchemaStrictness {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::JsonSchemaConfig;
-/// use openrouter_rs::types::SchemaName;
+/// use airsdk_openrouter::chat::JsonSchemaConfig;
+/// use airsdk_openrouter::types::SchemaName;
 ///
 /// let schema = serde_json::json!({ "type": "object", "properties": {} });
 /// let cfg = JsonSchemaConfig::new(SchemaName::new("weather").unwrap(), schema);
@@ -114,8 +114,8 @@ impl Serialize for JsonSchemaConfig {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::{JsonSchemaConfig, ResponseFormat};
-/// use openrouter_rs::types::SchemaName;
+/// use airsdk_openrouter::chat::{JsonSchemaConfig, ResponseFormat};
+/// use airsdk_openrouter::types::SchemaName;
 ///
 /// // Basic JSON object mode.
 /// assert_eq!(

@@ -1,4 +1,4 @@
-//! Tool-definition types for the OpenRouter function-calling API.
+//! Tool-definition types for the `OpenRouter` function-calling API.
 //!
 //! Exists as its own file to keep request-side tool types separate from the
 //! shared tool-call carrier in `tool_call.rs` and the response decode in
@@ -25,7 +25,7 @@ use crate::types::FunctionName;
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::ToolType;
+/// use airsdk_openrouter::chat::ToolType;
 /// assert_eq!(
 ///     serde_json::to_string(&ToolType::Function).unwrap(),
 ///     "\"function\""
@@ -43,8 +43,8 @@ pub enum ToolType {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::FunctionDef;
-/// use openrouter_rs::types::FunctionName;
+/// use airsdk_openrouter::chat::FunctionDef;
+/// use airsdk_openrouter::types::FunctionName;
 ///
 /// let def = FunctionDef::new(FunctionName::new("get_weather").unwrap());
 /// assert_eq!(
@@ -88,8 +88,8 @@ impl FunctionDef {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::{FunctionDef, Tool};
-/// use openrouter_rs::types::FunctionName;
+/// use airsdk_openrouter::chat::{FunctionDef, Tool};
+/// use airsdk_openrouter::types::FunctionName;
 ///
 /// let tool = Tool::function(FunctionDef::new(FunctionName::new("search").unwrap()));
 /// assert_eq!(
@@ -130,8 +130,8 @@ impl Tool {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::ToolChoice;
-/// use openrouter_rs::types::FunctionName;
+/// use airsdk_openrouter::chat::ToolChoice;
+/// use airsdk_openrouter::types::FunctionName;
 ///
 /// assert_eq!(serde_json::to_value(&ToolChoice::Auto).unwrap(), serde_json::json!("auto"));
 /// let force = ToolChoice::Function { name: FunctionName::new("search").unwrap() };

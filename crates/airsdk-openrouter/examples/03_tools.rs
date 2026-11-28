@@ -7,7 +7,7 @@
 //! OPENROUTER_API_KEY=sk-... cargo run --example 03_tools
 //! ```
 
-use openrouter_rs::prelude::*;
+use airsdk_openrouter::prelude::*;
 use serde_json::json;
 
 #[tokio::main]

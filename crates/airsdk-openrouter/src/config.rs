@@ -7,7 +7,7 @@
 //!
 //! Responsibilities:
 //! - Declare [`Config`] (base URL, app-attribution headers, per-request timeout).
-//! - Provide [`Config::default`] pointing at the OpenRouter production endpoint.
+//! - Provide [`Config::default`] pointing at the `OpenRouter` production endpoint.
 //!
 //! Not responsible for:
 //! - Authentication material (see [`crate::auth::Auth`]).

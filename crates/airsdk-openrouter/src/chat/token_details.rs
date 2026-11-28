@@ -23,7 +23,7 @@ use serde::Deserialize;
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::PromptTokensDetails;
+/// use airsdk_openrouter::chat::PromptTokensDetails;
 /// let d: PromptTokensDetails = serde_json::from_value(serde_json::json!({
 ///     "cached_tokens": 1024, "cache_write_tokens": 0
 /// })).unwrap();
@@ -50,7 +50,7 @@ pub struct PromptTokensDetails {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::CompletionTokensDetails;
+/// use airsdk_openrouter::chat::CompletionTokensDetails;
 /// let d: CompletionTokensDetails = serde_json::from_value(serde_json::json!({
 ///     "reasoning_tokens": 50
 /// })).unwrap();
@@ -78,7 +78,7 @@ pub struct CompletionTokensDetails {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::CostDetails;
+/// use airsdk_openrouter::chat::CostDetails;
 /// let d: CostDetails = serde_json::from_value(serde_json::json!({
 ///     "upstream_inference_prompt_cost": 0.001
 /// })).unwrap();

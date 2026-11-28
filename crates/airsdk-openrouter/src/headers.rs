@@ -1,5 +1,5 @@
 //! HTTP header names and canned values used when building requests against
-//! the OpenRouter API.
+//! the `OpenRouter` API.
 //!
 //! Crate-private. Caller-visible configuration goes through the strongly-typed
 //! wrappers in `crate::types` and `crate::config`.

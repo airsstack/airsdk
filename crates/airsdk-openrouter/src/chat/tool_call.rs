@@ -30,7 +30,7 @@ use crate::types::ToolCallId;
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::FunctionCall;
+/// use airsdk_openrouter::chat::FunctionCall;
 ///
 /// let fc: FunctionCall = serde_json::from_value(serde_json::json!({
 ///     "name": "search_books",
@@ -59,8 +59,8 @@ pub struct FunctionCall {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::chat::{FunctionCall, ToolCall, ToolType};
-/// use openrouter_rs::types::ToolCallId;
+/// use airsdk_openrouter::chat::{FunctionCall, ToolCall, ToolType};
+/// use airsdk_openrouter::types::ToolCallId;
 ///
 /// let tc: ToolCall = serde_json::from_value(serde_json::json!({
 ///     "id": "call_abc123",

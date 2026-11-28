@@ -2,7 +2,7 @@
 
 use secrecy::{ExposeSecret, SecretString};
 
-/// API key for authenticating against the OpenRouter API.
+/// API key for authenticating against the `OpenRouter` API.
 ///
 /// The inner secret is wrapped in [`SecretString`], so `Debug` prints
 /// `"ApiKey(\"***\")"` instead of the raw key. Use [`ApiKey::expose_secret`]
@@ -11,7 +11,7 @@ use secrecy::{ExposeSecret, SecretString};
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::types::ApiKey;
+/// use airsdk_openrouter::types::ApiKey;
 /// let key = ApiKey::new("sk-or-v1-abcdef").expect("valid key");
 /// assert_eq!(key.expose_secret(), "sk-or-v1-abcdef");
 /// let dbg = format!("{key:?}");
@@ -19,7 +19,7 @@ use secrecy::{ExposeSecret, SecretString};
 /// ```
 ///
 /// ```
-/// use openrouter_rs::types::ApiKey;
+/// use airsdk_openrouter::types::ApiKey;
 /// assert!(ApiKey::new("").is_err());
 /// assert!(ApiKey::new("with space").is_err());
 /// ```

@@ -18,7 +18,7 @@ use crate::chat::token_details::{CompletionTokensDetails, CostDetails, PromptTok
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::Usage;
+/// use airsdk_openrouter::chat::Usage;
 /// let u: Usage = serde_json::from_value(serde_json::json!({
 ///     "prompt_tokens": 12, "completion_tokens": 8, "total_tokens": 20
 /// })).unwrap();

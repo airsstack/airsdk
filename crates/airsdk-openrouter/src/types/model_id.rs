@@ -1,14 +1,14 @@
-//! OpenRouter model-identifier newtype.
+//! `OpenRouter` model-identifier newtype.
 
 use std::fmt;
 use std::str::FromStr;
 
-/// An OpenRouter model identifier, following the `provider/model-name` slug
+/// An `OpenRouter` model identifier, following the `provider/model-name` slug
 /// pattern (for example `anthropic/claude-sonnet-4-5`, `openai/gpt-4o`).
 ///
 /// Routing-hint suffixes are accepted verbatim (`openai/gpt-4o:nitro` for the
 /// highest-throughput provider, `…:floor` for the lowest price). The
-/// authoritative model catalogue is the OpenRouter models endpoint
+/// authoritative model catalogue is the `OpenRouter` models endpoint
 /// <https://openrouter.ai/api/v1/models>; this SDK does not freeze a list of
 /// known models, so [`ModelId::custom`] (or its [`FromStr`] equivalent) is the
 /// single entry point and never goes stale.
@@ -16,7 +16,7 @@ use std::str::FromStr;
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::types::ModelId;
+/// use airsdk_openrouter::types::ModelId;
 /// let model = ModelId::custom("anthropic/claude-sonnet-4-5").expect("valid id");
 /// assert_eq!(model.as_str(), "anthropic/claude-sonnet-4-5");
 /// assert!(ModelId::custom("has space").is_err());

@@ -20,7 +20,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::CacheKind;
+/// use airsdk_openrouter::chat::CacheKind;
 /// assert_eq!(serde_json::to_value(CacheKind::Ephemeral).unwrap(), "ephemeral");
 /// ```
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -34,7 +34,7 @@ pub enum CacheKind {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::CacheTtl;
+/// use airsdk_openrouter::chat::CacheTtl;
 /// assert_eq!(serde_json::to_value(CacheTtl::FiveMinutes).unwrap(), "5m");
 /// assert_eq!(serde_json::to_value(CacheTtl::OneHour).unwrap(), "1h");
 /// ```
@@ -56,7 +56,7 @@ pub enum CacheTtl {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::{CacheControl, CacheTtl};
+/// use airsdk_openrouter::chat::{CacheControl, CacheTtl};
 /// assert_eq!(
 ///     serde_json::to_value(CacheControl::ephemeral()).unwrap(),
 ///     serde_json::json!({ "type": "ephemeral" }),

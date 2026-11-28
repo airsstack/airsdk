@@ -1,5 +1,5 @@
-use openrouter_rs::chat::ChatRequest;
-use openrouter_rs::types::ModelId;
+use airsdk_openrouter::chat::ChatRequest;
+use airsdk_openrouter::types::ModelId;
 
 fn main() {
     // model set, messages missing — build() must not exist.

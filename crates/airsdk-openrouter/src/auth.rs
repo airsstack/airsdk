@@ -21,7 +21,7 @@ use crate::types::ApiKey;
 /// [`ApiKey`] masks its own secret.
 #[derive(Clone, Debug)]
 pub enum Auth {
-    /// Authenticate with an OpenRouter API key sent as `Authorization: Bearer`.
+    /// Authenticate with an `OpenRouter` API key sent as `Authorization: Bearer`.
     Bearer(ApiKey),
 }
 

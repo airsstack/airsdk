@@ -1,7 +1,7 @@
 //! Validated schema-name newtype for structured-output definitions.
 //!
 //! Exists as its own file to enforce the name-character and length constraints
-//! the OpenRouter API imposes on schema names at construction time, so
+//! the `OpenRouter` API imposes on schema names at construction time, so
 //! downstream code never re-checks the invariant.
 //!
 //! Responsibilities:
@@ -21,7 +21,7 @@ use std::str::FromStr;
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::types::SchemaName;
+/// use airsdk_openrouter::types::SchemaName;
 ///
 /// let name = SchemaName::new("weather").expect("valid name");
 /// assert_eq!(name.as_str(), "weather");

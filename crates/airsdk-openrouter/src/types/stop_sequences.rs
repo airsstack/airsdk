@@ -1,6 +1,6 @@
 //! Stop-sequence list newtype with a max-4 cap.
 //!
-//! Exists as a distinct type so the OpenRouter wire contract (array of strings,
+//! Exists as a distinct type so the `OpenRouter` wire contract (array of strings,
 //! 1–4 entries) is enforced at construction rather than silently truncated or
 //! rejected at the server.
 //!
@@ -10,7 +10,7 @@
 
 /// Reason [`StopSequences::new`] can reject input.
 ///
-/// OpenRouter accepts at most 4 stop sequences; an empty list has no effect and
+/// `OpenRouter` accepts at most 4 stop sequences; an empty list has no effect and
 /// is rejected early to prevent silent no-ops.
 #[derive(Debug, Clone, thiserror::Error, PartialEq, Eq)]
 pub enum InvalidStopSequences {
@@ -24,14 +24,14 @@ pub enum InvalidStopSequences {
 
 /// A validated, non-empty list of stop sequences, capped at 4 entries.
 ///
-/// OpenRouter's chat-completions endpoint accepts a `stop` field that is either
+/// `OpenRouter`'s chat-completions endpoint accepts a `stop` field that is either
 /// a string or an array of strings with at most 4 elements. This type models
 /// the array form and enforces the cap at construction.
 ///
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::types::StopSequences;
+/// use airsdk_openrouter::types::StopSequences;
 ///
 /// let stop = StopSequences::new(vec!["\n\n".to_owned()]).unwrap();
 /// assert_eq!(stop.get(), &["\n\n"]);
@@ -40,7 +40,7 @@ pub enum InvalidStopSequences {
 /// Construction fails when the list is empty or exceeds 4 entries:
 ///
 /// ```
-/// use openrouter_rs::types::{StopSequences, InvalidStopSequences};
+/// use airsdk_openrouter::types::{StopSequences, InvalidStopSequences};
 ///
 /// assert_eq!(
 ///     StopSequences::new(vec![]).unwrap_err(),

@@ -1,4 +1,4 @@
-//! Common imports for `use openrouter_rs::prelude::*;`.
+//! Common imports for `use airsdk_openrouter::prelude::*;`.
 //!
 //! Re-exports the types most callers name to build a request or read a
 //! response across every capability — chat, tools, structured outputs,

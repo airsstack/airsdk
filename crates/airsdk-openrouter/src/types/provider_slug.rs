@@ -24,7 +24,7 @@ use std::str::FromStr;
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::types::ProviderSlug;
+/// use airsdk_openrouter::types::ProviderSlug;
 ///
 /// let slug = ProviderSlug::new("openai").expect("valid slug");
 /// assert_eq!(slug.as_str(), "openai");

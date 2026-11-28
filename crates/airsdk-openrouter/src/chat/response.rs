@@ -24,7 +24,7 @@ use crate::chat::usage::Usage;
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::{ChatCompletion, FinishReason};
+/// use airsdk_openrouter::chat::{ChatCompletion, FinishReason};
 /// let body = serde_json::json!({
 ///     "id": "gen-1", "object": "chat.completion", "created": 1, "model": "openai/gpt-4o",
 ///     "choices": [{

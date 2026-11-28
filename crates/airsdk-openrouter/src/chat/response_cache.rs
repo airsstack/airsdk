@@ -1,4 +1,4 @@
-//! Per-request control for the OpenRouter gateway edge cache.
+//! Per-request control for the `OpenRouter` gateway edge cache.
 //!
 //! Exists as its own file because the edge cache is an HTTP-header concern,
 //! distinct from the request-body prompt cache (`cache_control.rs`). This type
@@ -41,7 +41,7 @@ pub struct InvalidCacheTtlSeconds;
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::CacheTtlSeconds;
+/// use airsdk_openrouter::chat::CacheTtlSeconds;
 /// assert_eq!(CacheTtlSeconds::new(600).unwrap().get(), 600);
 /// assert!(CacheTtlSeconds::new(0).is_err());
 /// assert!(CacheTtlSeconds::new(86_401).is_err());
@@ -77,7 +77,7 @@ impl CacheTtlSeconds {
 ///
 /// # Examples
 /// ```
-/// use openrouter_rs::chat::{CacheMode, ResponseCache};
+/// use airsdk_openrouter::chat::{CacheMode, ResponseCache};
 /// let rc = ResponseCache::enabled().ttl_secs(600).unwrap().clear();
 /// assert_eq!(rc.mode(), CacheMode::Enabled);
 /// assert_eq!(rc.ttl().unwrap().get(), 600);

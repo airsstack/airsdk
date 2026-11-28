@@ -26,7 +26,7 @@ use crate::chat::stream_chunk::StreamChunk;
 use crate::error::Error;
 use crate::transport::BodyStream;
 
-/// Sentinel `data:` payload that terminates an OpenRouter SSE stream.
+/// Sentinel `data:` payload that terminates an `OpenRouter` SSE stream.
 const DONE_SENTINEL: &str = "[DONE]";
 
 pin_project! {

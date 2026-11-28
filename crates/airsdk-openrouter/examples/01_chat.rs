@@ -6,7 +6,7 @@
 //! OPENROUTER_API_KEY=sk-... cargo run --example 01_chat
 //! ```
 
-use openrouter_rs::prelude::*;
+use airsdk_openrouter::prelude::*;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {

@@ -41,7 +41,7 @@ pub enum BuildError {
 /// # Examples
 ///
 /// ```
-/// use openrouter_rs::error::{Error, TransportError};
+/// use airsdk_openrouter::error::{Error, TransportError};
 /// let e: Error = TransportError::Network("connection refused".into()).into();
 /// assert!(e.is_retryable());
 /// ```
@@ -54,13 +54,13 @@ pub enum Error {
 
     /// Non-2xx API response (other than 429) with a decoded error envelope.
     ///
-    /// `code` is OpenRouter's machine-readable code; `metadata` is the raw
+    /// `code` is `OpenRouter`'s machine-readable code; `metadata` is the raw
     /// provider-supplied detail object when present.
     #[error("API error {status} (code {code}): {message}")]
     Api {
         /// HTTP status code.
         status: u16,
-        /// OpenRouter machine-readable error code.
+        /// `OpenRouter` machine-readable error code.
         code: i32,
         /// Human-readable message from the API.
         message: String,
@@ -81,7 +81,7 @@ pub enum Error {
         model_slug: String,
     },
 
-    /// Upstream provider returned an error OpenRouter passed through.
+    /// Upstream provider returned an error `OpenRouter` passed through.
     #[error("provider error from {provider_name}")]
     Provider {
         /// Provider that produced the error.
