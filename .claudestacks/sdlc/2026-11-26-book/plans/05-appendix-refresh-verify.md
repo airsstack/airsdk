@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 depends-on: [02, 03, 04]
 built-on: 4cb88dc160e4
@@ -69,3 +69,25 @@ book/src/claude/appendix-00.md                   — verify rename-only state, n
 - All six spec §8 gates pass in order; the chain is green only then.
 - Edges E1–E6 each adjudicated: placeholders kept, slugs unique, plain blocks keyless, mermaid fail-loud, summary two-way, URLs under `/airsdk/`.
 - Spec §12 non-goals untouched: no openrouter content, no crates.io or archive steps, no new SDK features, no re-theming, no chapter restructuring.
+
+## Review findings
+
+Reviewer verdict: **COMPLIANT**, no blocking findings. All six spec §8 gates
+re-ran PASS in order (`dod` exit 0, `deny` exit 0, toolchain 1.94.1; doctests
+46/46 keyless, fences 33 `no_run` / 13 plain; mdbook 0.4.52 build exit 0 with
+zero WARNING lines) and the Task-1 claim probe re-ran PASS (265 citations +
+75 claims). Reviewer handoff:
+`.airsstack/handoff/20261128-170514-9403/39-reviewer-05.md`.
+
+Open, accepted as-is: ambiguous bare `request.rs` citation
+(appendix-02:797, yellow — two files share the basename, content correct);
+redundant `src/` prefix (appendix-02:859, blue — harmless suffix match);
+no committed gate catches a reversion of the two Task-1 row fixes
+(yellow — probe is /tmp-only, same pattern plan-02 accepted); pre-existing
+dead link appendix-00:5 to nonexistent appendix-01 (yellow — out of scope,
+appendix-00 was explicitly out of Task 1; suggest a plan-01/02 follow-up).
+
+## Deviations
+
+None. The Task-2 rename gate applied the plan-02 amended reading
+(contents-minus-basename-refs), recorded in plan 02.

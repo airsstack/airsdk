@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 built-on: 4cb88dc160e4
 ---
@@ -79,3 +79,19 @@ book/src/SUMMARY.md   — create claude-only summary listing the 25 entries
 - `grep -rni claudestacks book/` returns zero matches.
 - The 25 SUMMARY entries equal the [P1] basename set with no extras.
 - `cargo make dod` and `cargo make deny` pass on toolchain 1.94.1 with workspace lints (`unsafe_code = "forbid"`, `unwrap_used` denied, pedantic + nursery clippy).
+
+---
+
+## Review findings
+
+**Reviewer verdict: COMPLIANT, no blocking findings.** Execution started and finished in one run, so status moves approved → done directly.
+
+**Gates re-run green by the reviewer (not trusted from coder reports):**
+- `grep -r claudestacks book/book.toml` exits nonzero (zero matches) — Task 1 done-when met.
+- `grep -rni claudestacks book/` returns zero matches (exit 1) — Proof gate met. The two preserved basenames containing `airsclaude` (`ch01-00-airsclaude-getting-started.md`, `ch04-00-airsclaude-under-the-hood.md`) do not violate this gate.
+- SUMMARY entry count: exactly 25 `claude/...` links, basenames unique, none pointing outside `claude/`.
+- `cmp` of the `book/mermaid.min.js` + `book/mermaid-init.js` pair against the source pair: IDENTICAL.
+- `cargo make dod` green (fmt-check, clippy, rustdoc, tests, doctests pass).
+- `cargo make deny` green (advisories/bans/licenses/sources ok).
+
+**Reviewer handoff:** `.airsstack/handoff/20261128-170514-9403/08-reviewer-batch.md` (seq 08, same session).

@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 depends-on: [02]
 built-on: 4cb88dc160e4
@@ -66,3 +66,25 @@ crates/book-doctests/src/lib.rs   — create harness wiring the 46 blocks
 - `cargo test -p book-doctests` compiles all 46 blocks [P2] and runs the 13 plain ones keyless with 0 network [P3] (spec gate 5).
 - Fence counts remain exactly 33 `no_run` plus 13 plain: no block re-marked.
 - `cargo make dod` and `cargo make deny` pass on toolchain 1.94.1 with workspace lints (`unsafe_code = "forbid"`, `unwrap_used` denied, pedantic + nursery clippy).
+
+## Review findings
+
+Reviewer verdict: COMPLIANT-WITH-AMENDMENTS. Full DoD green plus `cargo make deny` green
+(re-ran by reviewer). Corroborated: 46 chapter blocks (33 `no_run` / 13 plain) vs 46 harness
+blocks — 46/46 marks identical in order, 46/46 bodies byte-identical; 13 plain blocks run
+keyless with zero network-token hits; `cargo test -p book-doctests` 46 passed / 0 failed.
+Plan drift: manifest carries 6 extra workspace-pinned dev-deps (`tokio`, `futures-util`,
+`futures-core`, `serde_json`, `async-trait`, `tempfile`) plus an explicit `[lib] path`
+section beyond the plan text — functionally required to compile the transcribed blocks, no
+code change needed. Non-blocking code notes per report: 1 yellow (throwaway proof checks
+unguarded, nothing re-runs them) + 1 blue (explicit `[lib] path` nit, folded into the same
+amendment). Reviewer handoff: `.airsstack/handoff/20261128-170514-9403/32-reviewer-03.md`.
+
+## Deviations
+
+### 2026-11-28 — Manifest scope amendment
+
+Plan text named only `publish = false` + the `airsdk-claude` dev-dep; the shipped manifest
+adds an explicit `[lib] path = "src/lib.rs"` section and 6 workspace-pinned dev-deps
+(`tokio`, `futures-util`, `futures-core`, `serde_json`, `async-trait`, `tempfile`) required
+to compile the transcribed blocks. Decided: keep, functionally required. No disproves.

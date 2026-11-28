@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 depends-on: [01]
 built-on: 4cb88dc160e4
@@ -53,3 +53,7 @@ built-on: 4cb88dc160e4
 - `.github/workflows/` holds exactly `ci.yml` plus `pages.yml`; `ci.yml` is byte-identical to before.
 - Tool pins read `mdbook@0.4.52,mdbook-mermaid@0.16.2` matching [P10].
 - `cargo make dod` and `cargo make deny` pass on toolchain 1.94.1 with workspace lints (`unsafe_code = "forbid"`, `unwrap_used` denied, pedantic + nursery clippy).
+
+## Review findings
+
+Reviewer verdict: COMPLIANT, no blocking findings. Reviewer handoff: `.airsstack/handoff/20261128-170514-9403/17-reviewer-04.md`.
