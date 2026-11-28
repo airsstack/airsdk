@@ -9,6 +9,40 @@ license       = "Apache-2.0"
 repository    = "https://github.com/airsstack/airsdk"
 authors       = ["rstlix0x0 <rstlix.dev@gmail.com>"]
 
+[workspace.dependencies]
+# Async runtime — core (tokio-only stance)
+tokio              = { version = "1.52.3", features = ["rt", "rt-multi-thread", "macros", "sync", "time", "io-util"] }
+tokio-util         = { version = "0.7.19", default-features = false }
+# HTTP types + bodies + streams
+http               = "1.4.1"
+bytes              = "1.11.1"
+futures-core       = "0.3.32"
+futures-util       = { version = "0.3.32", default-features = false, features = ["std"] }
+pin-project-lite   = "0.2.17"
+# HTTP backend for the embedded transport module (crates/airsdk-claude/src/transport/)
+reqwest            = { version = "0.13.4", default-features = false, features = ["rustls", "stream", "http2"] }
+# SSE parsing
+eventsource-stream = "0.2.3"
+# Serialization
+serde              = { version = "1.0.228", features = ["derive"] }
+serde_json         = "1.0.150"
+# Errors + tracing + traits
+thiserror          = "2.0.18"
+tracing            = "0.1.44"
+async-trait        = "0.1.89"
+# URL handling + secret protection
+url                = "2.5.8"
+secrecy            = "0.10.3"
+# Temp files and dirs. Dev-only for airsdk-claude.
+tempfile           = "3.23.0"
+# Dev-only (member crate references these in [dev-dependencies])
+mockall            = "0.14.0"
+wiremock           = "0.6.5"
+insta              = "1.47.2"
+trybuild           = "1"
+base64             = "0.22.1"
+ratatui            = "0.29.0"
+
 [workspace.lints.rust]
 unsafe_code        = "forbid"
 missing_docs       = "warn"

@@ -1,9 +1,68 @@
-//! The airsdk client crate for Anthropic's Claude.
+//! Unofficial Rust SDK for the Anthropic Claude Messages API.
 //!
-//! airsdk keeps one crate per provider, so the Claude client is its own crate, apart from every
-//! other provider's.
+//! # Quick start
 //!
-//! The crate currently exposes no items. It is a typed client for one provider, not a
-//! cross-provider abstraction, router or agent loop.
+//! ```no_run
+//! # async fn run() -> Result<(), airsdk_claude::Error> {
+//! use airsdk_claude::prelude::*;
+//! let client = Client::builder()?
+//!     .api_key(ApiKey::new(std::env::var("ANTHROPIC_API_KEY").unwrap()).unwrap())
+//!     .build()?;
+//! let req = MessageRequest::builder()
+//!     .model(ModelId::claude_sonnet_5())
+//!     .max_tokens(MaxTokens::new(1024))
+//!     .add_user_text("Say hi.")
+//!     .build();
+//! let msg = client.messages().create(req).await?;
+//! println!("{:?}", msg.stop_reason);
+//! # Ok(()) }
+//! ```
 //!
-//! The crate root holds no executable logic, so it carries no inline tests.
+//! # Surface
+//!
+//! - [`messages::MessagesResource`] — request/response types and the
+//!   `POST /v1/messages` entry point, including SSE streaming
+//!   ([`messages::MessageStream`], [`messages::StreamEvent`]), tool
+//!   (function-calling) types ([`messages::tools::Tool`],
+//!   [`messages::tools::ToolChoice`], [`messages::tools::ToolUseBlock`]),
+//!   prompt-caching fields, token counting, the Message Batches API, and
+//!   structured outputs ([`messages::OutputConfig`]).
+//! - [`models::ModelsResource`] — models resource (`GET /v1/models`).
+//! - [`agent`] — the Claude Agent SDK surface for driving the `claude` Code
+//!   CLI binary as a subprocess over the control protocol.
+//!
+//! The default HTTP transport is backed by `reqwest` with `rustls`.
+//!
+//! # Re-exports
+//!
+//! Core types are re-exported at the crate root (`airsdk_claude::Client`,
+//! `airsdk_claude::Error`, etc.). The [`prelude`] module groups the most commonly
+//! used imports so a single `use airsdk_claude::prelude::*;` covers most call sites.
+#![forbid(unsafe_code)]
+
+pub mod agent;
+
+pub mod messages;
+
+pub mod models;
+
+pub mod auth;
+pub mod builder;
+pub mod client;
+pub mod config;
+pub mod error;
+pub(crate) mod headers;
+pub mod prelude;
+pub mod retry;
+#[cfg(test)]
+mod test_support;
+pub mod transport;
+pub mod types;
+pub(crate) mod wire_helpers;
+
+pub use auth::Auth;
+pub use builder::{BuilderApiKeyState, ClientBuilder, Missing, Present};
+pub use client::{Client, DefaultClient};
+pub use config::Config;
+pub use error::{ApiError, ApiErrorBody, BuildError, Error, ErrorType, TransportError};
+pub use retry::{ExpBackoff, InvalidExpBackoff, Jitter, RetryPolicy};
