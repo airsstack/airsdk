@@ -1,0 +1,21 @@
+api = 1
+
+[tools.musecode]
+git = "https://github.com/airsstack/agentstacks"
+tag = "packs-v1.2.0"
+subdir = "extensions/musecode"
+
+[packs.core]
+git = "https://github.com/airsstack/agentstacks"
+tag = "packs-v1.2.0"
+subdir = "packs/core"
+
+[packs.guideline-rust]
+git = "https://github.com/airsstack/agentstacks"
+tag = "packs-v1.2.0"
+subdir = "packs/guideline-rust"
+
+[packs.sdlc]
+git = "https://github.com/airsstack/agentstacks"
+tag = "packs-v1.2.0"
+subdir = "packs/sdlc"
