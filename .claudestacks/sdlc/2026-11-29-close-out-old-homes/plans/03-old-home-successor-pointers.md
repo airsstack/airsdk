@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-29
 built-on: 9061a37b7dba
 ---
@@ -59,3 +59,12 @@ built-on: 9061a37b7dba
 ## Proof
 
 - Spec §3 criterion 2 holds: both old-home READMEs match the §4 canonical pattern, checked one README at a time.
+
+## Review findings
+
+- core-reviewer verdict: accept. Both done-check greps re-ran PASS in the owning repos.
+- Committed per plan in the owning repos: `863a4ff` (claudestacks README), `c9ed16f` (openrouter-rs README). No pushes.
+
+## Deviations
+
+- 2026-11-29: board at start read all six plans `approved` (clean); carried on per skill.

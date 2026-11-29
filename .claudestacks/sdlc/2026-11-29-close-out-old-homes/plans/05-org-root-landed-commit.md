@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-29
 built-on: 9061a37b7dba
 ---
@@ -71,3 +71,13 @@ built-on: 9061a37b7dba
 
 - Spec §3 criterion 5 holds: none of the cited in-progress sentences survives in the org-root repo, and the profile confirmation is recorded.
 - Review evidence for the separate org-root commit is recorded in the chain.
+
+## Review findings
+
+- core-reviewer verdict: content passes. README `sed/grep` empty, CLAUDE.md grep empty, profile `grep -c` = 0, profile untouched; org-root edits separate from airsdk diff.
+- Committed per plan in `~/Projects/airsstack` as single commit `6909986`; no push. Profile confirmation (Task 3) recorded here, no commit.
+
+## Deviations
+
+- 2026-11-29: board at start read all six plans `approved` (clean); carried on per skill.
+- 2026-11-29: profile landed-line numbers drifted from spec §3 criterion 5: the openrouter-rs "superseded … archival pending" row reads at `:187` (shipped list `:185-187`), not `:164-165`; "In development" list at `:190-195` holds no SDK move as specified. Confirmation still holds (migration-wording grep count `0`).

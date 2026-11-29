@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-29
 built-on: 9061a37b7dba
 ---
@@ -48,3 +48,12 @@ CLAUDE.md   — modify openrouter move status and post-move archiving passages
 
 - Spec §3 criterion 6 holds: neither cited pre-move sentence survives.
 - Guard from spec §3 criterion 7 holds: `ls .github/` returns `workflows` only, so no profile page was created in this worktree.
+
+## Review findings
+
+- core-reviewer verdict: accept. Cited grep returns empty; file names `airsdk-openrouter` as moved with only archival pending.
+- `cargo make dod` green in worktree; no `.rs` files touched.
+
+## Deviations
+
+- 2026-11-29: board at start read all six plans `approved` (clean); carried on per skill.

@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-29
 built-on: 9061a37b7dba
 ---
@@ -48,3 +48,13 @@ README.md   — modify banner, crate table, move diagram to Ready vocabulary
 
 - Breakable rule from spec §6 holds: the `grep` above is empty and every crate row reads `Ready`.
 - Guard from spec §3 criterion 7 holds: `ls .github/` returns `workflows` only, so no profile page was created in this worktree.
+
+## Review findings
+
+- core-reviewer verdict: accept. All plan proofs re-ran green (grep "Moving here" empty, both crate rows Ready, `<next>` row gone, banner/diagram landed).
+- `cargo make dod` green in worktree (161s, 119 doctests passed, 0 failed); no `.rs` files touched.
+
+## Deviations
+
+- 2026-11-29: board at start read all six plans `approved` (clean); carried on per skill.
+- 2026-11-29: crates.io existence of `airsdk-openrouter` 0.1.0 not independently verifiable from here (`curl https://crates.io/crates/airsdk-openrouter` → 403, network-blocked); Ready row uses the crates.io link pattern per spec §4 with the in-tree 0.1.0 version.

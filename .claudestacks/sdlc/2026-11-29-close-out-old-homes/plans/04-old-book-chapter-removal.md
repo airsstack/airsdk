@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-29
 built-on: 9061a37b7dba
 ---
@@ -65,3 +65,14 @@ built-on: 9061a37b7dba
 ## Proof
 
 - The exact three-part search from spec §5 edge 4 returns empty on all three parts.
+
+## Review findings
+
+- core-reviewer verdict: accept. Exact three-part search re-ran empty on all parts plus survivor sweep; appendix parity titles untouched.
+- Committed per plan in claudestacks: `71b9798` (delete 21 files + SUMMARY entries), `5487c9d` (delink inbound references). No push.
+
+## Deviations
+
+- 2026-11-29: board at start read all six plans `approved` (clean); carried on per skill.
+- 2026-11-29: removed the now-empty `# airsclaude` SUMMARY section header together with the ch01–ch04 entries (plan cited lines 7–27; header at line 5 went with its emptied section rather than leaving a dangling header).
+- 2026-11-29: appendix-02's two `ch04-01` links were repointed (not bare-delinked) to Three Pillars in the airsdk book, where the chapter now lives — a "repoint" option the plan explicitly allows.
