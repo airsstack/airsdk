@@ -19,8 +19,12 @@ path = "src/lib.rs"
 airsdk-claude = { version = "0.1.0", path = "../airsdk-claude" }
 airsdk-openrouter = { version = "0.1.0", path = "../airsdk-openrouter" }
 async-trait = { workspace = true }
+bytes = { workspace = true }
 futures-core = { workspace = true }
 futures-util = { workspace = true }
+http = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
 serde_json = { workspace = true }
 tempfile = { workspace = true }
 tokio = { workspace = true }
