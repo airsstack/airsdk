@@ -2,16 +2,15 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Status: pre-code
+## Status: active — `airsdk-claude` 0.1.0 published on crates.io
 
-The repo was created on 2026-11-20. It now has a Cargo workspace whose only member,
-`crates/airsdk-claude`, is an empty, unpublished library with no SDK code. The cargo-make gate
-(`Makefile.toml`) and the cargo-deny policy (`deny.toml`) run against it. The code that will move
-here still lives in its old homes:
+`crates/airsdk-claude` is a published library (Messages API + Agent SDK client) with its book under
+`book/`. The old `airsclaude` crate is retired and deleted. `airsdk-openrouter` has not moved yet;
+that code still lives in its old home:
 
 ```text
-../claudestacks/crates/airsclaude/   ──► crates/airsdk-claude/      (airsclaude 0.2.0 is on crates.io)
-../openrouter-rs/crates/openrouter-rs/ ─► crates/airsdk-openrouter/ (never published)
+../openrouter-rs/crates/openrouter-rs/ ─► crates/airsdk-openrouter/ (never published; the
+`openrouter-rs` name on crates.io belongs to someone else)
 ```
 
 ## What airsdk is
@@ -35,10 +34,9 @@ come later.
 
 ## Moving the existing SDKs
 
-- crates.io can't rename a crate. Publish `airsdk-claude` first, then deprecate or delete
-  `airsclaude` (it has one owner, no reverse dependencies, and few downloads, so deletion is allowed).
-- The airsclaude book chapters live in claudestacks (`book/` ch01–04 and appendix 02–04). They move
-  here with the crate.
+- crates.io can't rename a crate, so `airsdk-claude` 0.1.0 was published first, then the old
+  `airsclaude` was retired and deleted (done).
+- The airsclaude book chapters moved here with the crate (`book/`).
 - `openrouter-rs` pins its toolchain exactly because its `trybuild` fixtures assert verbatim rustc
   diagnostics. Keep that pin and the `.stderr` fixtures when it moves.
 - Archive claudestacks and openrouter-rs after the moves; never delete them.
