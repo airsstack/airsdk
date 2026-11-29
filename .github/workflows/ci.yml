@@ -59,6 +59,11 @@ jobs:
       - name: cargo make dod-crate airsdk-claude
         run: cargo make dod-crate airsdk-claude
 
+      # ADR 0001 term 2: the two src/transport copies must stay identical apart
+      # from the crate rename. Same check developers run locally via make.
+      - name: cargo make transport-drift
+        run: cargo make transport-drift
+
   deny:
     name: Supply chain
     runs-on: ubuntu-latest

@@ -1,0 +1,47 @@
+[package]
+name        = "airsdk-openrouter"
+description = "Unofficial Rust SDK for the OpenRouter API."
+version     = "0.1.0"
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+repository.workspace   = true
+authors.workspace      = true
+readme      = "README.md"
+keywords    = ["openrouter", "llm", "sdk", "ai", "openai"]
+categories  = ["api-bindings", "web-programming::http-client", "asynchronous"]
+
+[dependencies]
+serde            = { workspace = true }
+serde_json       = { workspace = true }
+thiserror        = { workspace = true }
+secrecy          = { workspace = true }
+url              = { workspace = true }
+http             = { workspace = true }
+bytes            = { workspace = true }
+futures-core     = { workspace = true }
+pin-project-lite = { workspace = true }
+async-trait      = { workspace = true }
+reqwest          = { workspace = true }
+eventsource-stream = { workspace = true }
+
+[dev-dependencies]
+tokio        = { workspace = true, features = ["full", "test-util"] }
+futures-util = { workspace = true }
+mockall      = { workspace = true }
+trybuild     = { workspace = true }
+
+[[example]]
+name = "01_chat"
+
+[[example]]
+name = "02_streaming"
+
+[[example]]
+name = "03_tools"
+
+[[example]]
+name = "04_caching"
+
+[lints]
+workspace = true

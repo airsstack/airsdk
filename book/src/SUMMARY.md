@@ -24,6 +24,35 @@
   - [How the Messages Client Is Built](claude/ch04-02-messages-design.md)
   - [How the Agent SDK Is Built](claude/ch04-03-agent-layers.md)
 
+# airsdk-openrouter
+
+- [Overview](openrouter/README.md)
+- [Your first completion](openrouter/tutorials/01-first-completion.md)
+- [Streaming a response](openrouter/tutorials/02-streaming-responses.md)
+- [Configure the client](openrouter/how-to/configure-the-client.md)
+- [Call tools](openrouter/how-to/call-tools.md)
+- [Request structured outputs](openrouter/how-to/request-structured-outputs.md)
+- [Steer provider routing](openrouter/how-to/steer-provider-routing.md)
+- [Cache requests](openrouter/how-to/cache-requests.md)
+- [Handle errors](openrouter/how-to/handle-errors.md)
+- [Browse the model catalog](openrouter/how-to/browse-the-model-catalog.md)
+- [Test with a mock transport](openrouter/how-to/test-with-a-mock-transport.md)
+- [Client and configuration](openrouter/reference/client-and-config.md)
+- [Chat requests](openrouter/reference/chat-requests.md)
+- [Chat responses](openrouter/reference/chat-responses.md)
+- [Streaming](openrouter/reference/streaming.md)
+- [Caching](openrouter/reference/caching.md)
+- [Provider routing](openrouter/reference/provider-routing.md)
+- [Tools and structured outputs](openrouter/reference/tools-and-structured-outputs.md)
+- [Models catalog](openrouter/reference/models-catalog.md)
+- [Domain types](openrouter/reference/domain-types.md)
+- [Errors](openrouter/reference/errors.md)
+- [Architecture](openrouter/explanation/architecture.md)
+- [Type-state builders](openrouter/explanation/type-state-builders.md)
+- [Validated domain types](openrouter/explanation/validated-domain-types.md)
+- [The two caches](openrouter/explanation/the-two-caches.md)
+- [Errors and retries](openrouter/explanation/errors-and-retries.md)
+
 # Appendix
 
 - [Appendix](claude/appendix-00.md)

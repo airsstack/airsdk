@@ -1406,3 +1406,1417 @@
 //! assert!(decision.is_ok());
 //! # }
 //! ```
+//!
+//! ## Your first completion (`01-first-completion.md`)
+//!
+//! ```rust
+//! use airsdk_openrouter::prelude::*;
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! let client = Client::builder()?.api_key(api_key).build()?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let req = ChatRequest::builder()
+//!     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//!     .messages(vec![Message::user("Say hi in one word.")])
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//! #     .messages(vec![Message::user("Say hi in one word.")])
+//! #     .build();
+//! let completion = client.chat().send(req).await?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//! #     .messages(vec![Message::user("Say hi in one word.")])
+//! #     .build();
+//! # let completion = client.chat().send(req).await?;
+//! if let Some(choice) = completion.choices.first() {
+//!     if let Some(text) = &choice.message.content {
+//!         println!("{text}");
+//!     }
+//!     println!("finish_reason: {:?}", choice.finish_reason);
+//! }
+//! if let Some(usage) = &completion.usage {
+//!     println!(
+//!         "usage: prompt={} completion={} total={}",
+//!         usage.prompt_tokens, usage.completion_tokens, usage.total_tokens
+//!     );
+//! }
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! use airsdk_openrouter::prelude::*;
+//!
+//! #[tokio::main]
+//! async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//!     let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//!     let client = Client::builder()?.api_key(api_key).build()?;
+//!
+//!     let req = ChatRequest::builder()
+//!         .model(ModelId::custom("openai/gpt-4o-mini")?)
+//!         .messages(vec![Message::user("Say hi in one word.")])
+//!         .build();
+//!
+//!     let completion = client.chat().send(req).await?;
+//!
+//!     if let Some(choice) = completion.choices.first() {
+//!         if let Some(text) = &choice.message.content {
+//!             println!("{text}");
+//!         }
+//!         println!("finish_reason: {:?}", choice.finish_reason);
+//!     }
+//!     if let Some(usage) = &completion.usage {
+//!         println!(
+//!             "usage: prompt={} completion={} total={}",
+//!             usage.prompt_tokens, usage.completion_tokens, usage.total_tokens
+//!         );
+//!     }
+//!
+//!     Ok(())
+//! }
+//! ```
+//!
+//! ## Streaming a response (`02-streaming-responses.md`)
+//!
+//! ```rust
+//! use futures_util::StreamExt;
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let req = ChatRequest::builder()
+//!     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//!     .messages(vec![Message::user("Count from one to five.")])
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//! #     .messages(vec![Message::user("Count from one to five.")])
+//! #     .build();
+//! let mut stream = client.chat().stream(req).await?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # use futures_util::StreamExt;
+//! # use std::io::Write as _;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//! #     .messages(vec![Message::user("Count from one to five.")])
+//! #     .build();
+//! # let mut stream = client.chat().stream(req).await?;
+//! while let Some(chunk) = stream.next().await {
+//!     let chunk = chunk?;
+//!     if let Some(choice) = chunk.choices.first() {
+//!         if let Some(text) = &choice.delta.content {
+//!             print!("{text}");
+//!             std::io::stdout().flush()?;
+//!         }
+//!     }
+//! }
+//! println!();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # use futures_util::StreamExt;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//! #     .messages(vec![Message::user("Count from one to five.")])
+//! #     .build();
+//! # let mut stream = client.chat().stream(req).await?;
+//! let mut total = None;
+//! while let Some(chunk) = stream.next().await {
+//!     let chunk = chunk?;
+//!     if let Some(u) = chunk.usage {
+//!         total = Some(u.total_tokens);
+//!     }
+//! }
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! use std::io::Write;
+//!
+//! use futures_util::StreamExt;
+//! use airsdk_openrouter::prelude::*;
+//!
+//! #[tokio::main]
+//! async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//!     let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//!     let client = Client::builder()?.api_key(api_key).build()?;
+//!
+//!     let req = ChatRequest::builder()
+//!         .model(ModelId::custom("openai/gpt-4o-mini")?)
+//!         .messages(vec![Message::user("Count from one to five.")])
+//!         .build();
+//!
+//!     let mut stream = client.chat().stream(req).await?;
+//!
+//!     while let Some(chunk) = stream.next().await {
+//!         let chunk = chunk?;
+//!         if let Some(choice) = chunk.choices.first() {
+//!             if let Some(text) = &choice.delta.content {
+//!                 print!("{text}");
+//!                 std::io::stdout().flush()?;
+//!             }
+//!         }
+//!     }
+//!     println!();
+//!
+//!     Ok(())
+//! }
+//! ```
+//!
+//! ## Configure the client (`configure-the-client.md`)
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! let client = Client::builder()?
+//!     .api_key(api_key)
+//!     .http_referer("https://myapp.example")
+//!     .app_title("My App")
+//!     .build()?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! use airsdk_openrouter::types::BaseUrl;
+//!
+//! let base = BaseUrl::parse("http://127.0.0.1:8080/api/v1/")?;
+//! let client = Client::builder()?.api_key(api_key).base_url(base).build()?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! use std::time::Duration;
+//! use airsdk_openrouter::Client;
+//! use airsdk_openrouter::transport::ReqwestTransport;
+//!
+//! let http = reqwest::Client::builder()
+//!     .timeout(Duration::from_secs(30))
+//!     .user_agent("my-app/1.0")
+//!     .build()?;
+//!
+//! let client = Client::builder_with_transport(ReqwestTransport::from_client(http))
+//!     .api_key(api_key)
+//!     .build()?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! use airsdk_openrouter::transport::ReqwestTransport;
+//!
+//! let transport = ReqwestTransport::try_new_with_user_agent("my-app/1.0")?;
+//! let client = Client::builder_with_transport(transport).api_key(api_key).build()?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! use airsdk_openrouter::transport::HttpTransport;
+//!
+//! async fn ask<T: HttpTransport>(client: &Client<T>, q: &str) -> Result<String, Error> {
+//!     todo!()
+//! }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY").expect("set OPENROUTER_API_KEY")).expect("valid API key");
+//! # let client = Client::builder().expect("build client").api_key(api_key).build().expect("built client");
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini").expect("valid model"))
+//! #     .messages(vec![Message::user("hi")])
+//! #     .build();
+//! let worker = client.clone();
+//! tokio::spawn(async move { worker.chat().send(req).await });
+//! # }
+//! ```
+//!
+//! ## Call tools (`call-tools.md`)
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! use airsdk_openrouter::prelude::*;
+//! use serde_json::json;
+//!
+//! let weather = Tool::function(FunctionDef {
+//!     name: FunctionName::new("get_weather")?,
+//!     description: Some("Get the current temperature for a city.".into()),
+//!     parameters: Some(json!({
+//!         "type": "object",
+//!         "properties": { "city": { "type": "string" } },
+//!         "required": ["city"]
+//!     })),
+//!     strict: None,
+//! });
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let model = ModelId::custom("openai/gpt-4o-mini")?;
+//! # let weather = Tool::function(FunctionDef {
+//! #     name: FunctionName::new("get_weather")?,
+//! #     description: Some("Get the current temperature for a city.".into()),
+//! #     parameters: Some(serde_json::json!({
+//! #         "type": "object",
+//! #         "properties": { "city": { "type": "string" } },
+//! #         "required": ["city"]
+//! #     })),
+//! #     strict: None,
+//! # });
+//! let first = ChatRequest::builder()
+//!     .model(model.clone())
+//!     .messages(vec![Message::user("What is the weather in Paris?")])
+//!     .tools(vec![weather.clone()])
+//!     .tool_choice(ToolChoice::Auto)
+//!     .build();
+//!
+//! let completion = client.chat().send(first).await?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let model = ModelId::custom("openai/gpt-4o-mini")?;
+//! # let weather = Tool::function(FunctionDef {
+//! #     name: FunctionName::new("get_weather")?,
+//! #     description: Some("Get the current temperature for a city.".into()),
+//! #     parameters: Some(serde_json::json!({
+//! #         "type": "object",
+//! #         "properties": { "city": { "type": "string" } },
+//! #         "required": ["city"]
+//! #     })),
+//! #     strict: None,
+//! # });
+//! # let first = ChatRequest::builder()
+//! #     .model(model.clone())
+//! #     .messages(vec![Message::user("What is the weather in Paris?")])
+//! #     .tools(vec![weather.clone()])
+//! #     .tool_choice(ToolChoice::Auto)
+//! #     .build();
+//! # let completion = client.chat().send(first).await?;
+//! let choice = completion.choices.first().ok_or("no choice returned")?;
+//! let calls = choice
+//!     .message
+//!     .tool_calls
+//!     .as_ref()
+//!     .ok_or("model did not request a tool call")?;
+//! let call = calls.first().ok_or("empty tool_calls")?;
+//!
+//! println!("model called: {}({})", call.function.name, call.function.arguments);
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let model = ModelId::custom("openai/gpt-4o-mini")?;
+//! # let weather = Tool::function(FunctionDef {
+//! #     name: FunctionName::new("get_weather")?,
+//! #     description: Some("Get the current temperature for a city.".into()),
+//! #     parameters: Some(serde_json::json!({
+//! #         "type": "object",
+//! #         "properties": { "city": { "type": "string" } },
+//! #         "required": ["city"]
+//! #     })),
+//! #     strict: None,
+//! # });
+//! # let first = ChatRequest::builder()
+//! #     .model(model.clone())
+//! #     .messages(vec![Message::user("What is the weather in Paris?")])
+//! #     .tools(vec![weather.clone()])
+//! #     .tool_choice(ToolChoice::Auto)
+//! #     .build();
+//! # let completion = client.chat().send(first).await?;
+//! # let choice = completion.choices.first().ok_or("no choice returned")?;
+//! # let calls = choice.message.tool_calls.as_ref().ok_or("model did not request a tool call")?;
+//! # let call = calls.first().ok_or("empty tool_calls")?;
+//! #[derive(serde::Deserialize)]
+//! struct WeatherArgs { city: String }
+//!
+//! let args: WeatherArgs = serde_json::from_str(&call.function.arguments)?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let model = ModelId::custom("openai/gpt-4o-mini")?;
+//! # let weather = Tool::function(FunctionDef {
+//! #     name: FunctionName::new("get_weather")?,
+//! #     description: Some("Get the current temperature for a city.".into()),
+//! #     parameters: Some(serde_json::json!({
+//! #         "type": "object",
+//! #         "properties": { "city": { "type": "string" } },
+//! #         "required": ["city"]
+//! #     })),
+//! #     strict: None,
+//! # });
+//! # let completion = client.chat().send(ChatRequest::builder()
+//! #     .model(model.clone())
+//! #     .messages(vec![Message::user("What is the weather in Paris?")])
+//! #     .tools(vec![weather.clone()])
+//! #     .tool_choice(ToolChoice::Auto)
+//! #     .build()).await?;
+//! # let choice = completion.choices.first().ok_or("no choice returned")?;
+//! # let calls = choice.message.tool_calls.as_ref().ok_or("model did not request a tool call")?;
+//! # let call = calls.first().ok_or("empty tool_calls")?;
+//! let call_id = ToolCallId::new(call.id.as_str())?;
+//!
+//! let second = ChatRequest::builder()
+//!     .model(model)
+//!     .messages(vec![
+//!         Message::user("What is the weather in Paris?"),
+//!         Message::assistant_tool_calls(calls.clone()),
+//!         Message::tool_result(call_id, "18 degrees Celsius, clear skies."),
+//!     ])
+//!     .tools(vec![weather])
+//!     .build();
+//!
+//! let final_completion = client.chat().send(second).await?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let model = ModelId::custom("openai/gpt-4o-mini")?;
+//! # let weather = Tool::function(FunctionDef {
+//! #     name: FunctionName::new("get_weather")?,
+//! #     description: Some("Get the current temperature for a city.".into()),
+//! #     parameters: Some(serde_json::json!({
+//! #         "type": "object",
+//! #         "properties": { "city": { "type": "string" } },
+//! #         "required": ["city"]
+//! #     })),
+//! #     strict: None,
+//! # });
+//! # let second = ChatRequest::builder()
+//! #     .model(model)
+//! #     .messages(vec![
+//! #         Message::user("What is the weather in Paris?"),
+//! #         Message::assistant_tool_calls(vec![]),
+//! #         Message::tool_result(ToolCallId::new("call_1")?, "18 degrees Celsius, clear skies."),
+//! #     ])
+//! #     .tools(vec![weather])
+//! #     .build();
+//! # let final_completion = client.chat().send(second).await?;
+//! if let Some(text) = final_completion
+//!     .choices
+//!     .first()
+//!     .and_then(|c| c.message.content.as_deref())
+//! {
+//!     println!("final: {text}");
+//! }
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let question = "What is the weather in Paris?";
+//! # let calls: Vec<ToolCall> = Vec::new();
+//! # fn dispatch(_: &str, _: &str) -> Result<String, Box<dyn std::error::Error>> { Ok(String::new()) }
+//! let mut messages = vec![
+//!     Message::user(question),
+//!     Message::assistant_tool_calls(calls.clone()),
+//! ];
+//! for call in calls {
+//!     let output = dispatch(&call.function.name, &call.function.arguments)?;
+//!     messages.push(Message::tool_result(ToolCallId::new(call.id.as_str())?, output));
+//! }
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ## Request structured outputs (`request-structured-outputs.md`)
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! use airsdk_openrouter::prelude::*;
+//!
+//! let req = ChatRequest::builder()
+//!     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//!     .messages(vec![Message::user("List three colours as a JSON array under key `colours`.")])
+//!     .response_format(ResponseFormat::JsonObject)
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! use airsdk_openrouter::prelude::*;
+//! use serde_json::json;
+//!
+//! let schema = json!({
+//!     "type": "object",
+//!     "properties": {
+//!         "city": { "type": "string" },
+//!         "temperature_c": { "type": "number" }
+//!     },
+//!     "required": ["city", "temperature_c"]
+//! });
+//!
+//! let mut cfg = JsonSchemaConfig::new(SchemaName::new("weather")?, schema);
+//! cfg.strict = Some(SchemaStrictness::Strict);
+//!
+//! let req = ChatRequest::builder()
+//!     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//!     .messages(vec![Message::user("What is the weather in Paris?")])
+//!     .response_format(ResponseFormat::JsonSchema(cfg))
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let schema = serde_json::json!({
+//! #     "type": "object",
+//! #     "properties": {
+//! #         "city": { "type": "string" },
+//! #         "temperature_c": { "type": "number" }
+//! #     },
+//! #     "required": ["city", "temperature_c"]
+//! # });
+//! # let mut cfg = JsonSchemaConfig::new(SchemaName::new("weather")?, schema);
+//! # cfg.strict = Some(SchemaStrictness::Strict);
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//! #     .messages(vec![Message::user("What is the weather in Paris?")])
+//! #     .response_format(ResponseFormat::JsonSchema(cfg))
+//! #     .build();
+//! #[derive(serde::Deserialize)]
+//! struct Weather { city: String, temperature_c: f64 }
+//!
+//! let completion = client.chat().send(req).await?;
+//! let raw = completion.choices.first()
+//!     .and_then(|c| c.message.content.as_deref())
+//!     .ok_or("no content returned")?;
+//! let weather: Weather = serde_json::from_str(raw)?;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ## Steer provider routing (`steer-provider-routing.md`)
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! use airsdk_openrouter::prelude::*;
+//!
+//! let prefs = ProviderPreferences::builder()
+//!     .sort(ProviderSort::Price)
+//!     .allow_fallbacks(FallbackPolicy::Deny)
+//!     .build();
+//!
+//! let req = ChatRequest::builder()
+//!     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//!     .messages(vec![Message::user("hi")])
+//!     .provider(prefs)
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! use airsdk_openrouter::types::ProviderSlug;
+//!
+//! let prefs = ProviderPreferences::builder()
+//!     .order(vec![ProviderSlug::new("anthropic")?, ProviderSlug::new("openai")?])
+//!     .ignore(vec![ProviderSlug::new("some-provider")?])
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let prefs = ProviderPreferences::builder()
+//!     .allow_fallbacks(FallbackPolicy::Deny)
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let prefs = ProviderPreferences::builder().sort(ProviderSort::Latency).build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! use airsdk_openrouter::types::Price;
+//!
+//! let mut mp = MaxPrice::new();
+//! mp.prompt = Some(Price::new(1.0)?);
+//! mp.completion = Some(Price::new(3.0)?);
+//!
+//! let prefs = ProviderPreferences::builder().max_price(mp).build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let prefs = ProviderPreferences::builder()
+//!     .preferred_min_throughput(ThroughputFloor::new(50.0)?)   // tokens/second
+//!     .preferred_max_latency(LatencyCeiling::new(2.0)?)        // seconds to first token
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let prefs = ProviderPreferences::builder()
+//!     .data_collection(DataCollection::Deny)
+//!     .zdr(ZeroDataRetention::Enabled)
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let prefs = ProviderPreferences::builder()
+//!     .require_parameters(ParameterRequirement::Required)
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let prefs = ProviderPreferences::builder()
+//!     .quantizations(vec![Quantization::Fp16, Quantization::Bf16])
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let req = ChatRequest::builder()
+//!     .model(ModelId::custom("openai/gpt-4o")?)
+//!     .models(vec![
+//!         ModelId::custom("anthropic/claude-3-haiku")?,
+//!         ModelId::custom("openai/gpt-4o-mini")?,
+//!     ])
+//!     .messages(vec![Message::user("hi")])
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ## Cache requests (`cache-requests.md`)
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # use airsdk_openrouter::chat::ContentPart;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let long_instructions = String::from("placeholder");
+//! use airsdk_openrouter::prelude::*;
+//! use airsdk_openrouter::chat::ContentPart;
+//!
+//! let long_instructions = std::fs::read_to_string("system_prompt.txt")?;
+//!
+//! let system = Message::system(vec![
+//!     ContentPart::text_cached(long_instructions, CacheControl::ephemeral()),
+//! ]);
+//!
+//! let req = ChatRequest::builder()
+//!     .model(ModelId::custom("anthropic/claude-sonnet-4-5")?)
+//!     .messages(vec![system, Message::user("First question.")])
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! CacheControl::ephemeral()                       // {"type":"ephemeral"} — provider default
+//! # ;
+//! CacheControl::with_ttl(CacheTtl::FiveMinutes)   // {"type":"ephemeral","ttl":"5m"}
+//! # ;
+//! CacheControl::with_ttl(CacheTtl::OneHour)       // {"type":"ephemeral","ttl":"1h"}
+//! # ;
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let model = ModelId::custom("openai/gpt-4o-mini")?;
+//! # let messages = vec![Message::user("hi")];
+//! let req = ChatRequest::builder()
+//!     .model(model)
+//!     .messages(messages)
+//!     .cache_control(CacheControl::with_ttl(CacheTtl::OneHour))
+//!     .build();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let model = ModelId::custom("openai/gpt-4o-mini")?;
+//! # let messages = vec![Message::user("hi")];
+//! # let req = ChatRequest::builder()
+//! #     .model(model)
+//! #     .messages(messages)
+//! #     .cache_control(CacheControl::with_ttl(CacheTtl::OneHour))
+//! #     .build();
+//! # let completion = client.chat().send(req).await?;
+//! if let Some(d) = completion.usage.as_ref().and_then(|u| u.prompt_tokens_details) {
+//!     println!("cache reads:  {:?}", d.cached_tokens);
+//!     println!("cache writes: {:?}", d.cache_write_tokens);
+//! }
+//! if let Some(discount) = completion.usage.as_ref().and_then(|u| u.cache_discount) {
+//!     // negative on the write that established the entry, positive on reads
+//!     println!("cache discount: {discount}");
+//! }
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//! #     .messages(vec![Message::user("hi")])
+//! #     .build();
+//! let cached = client
+//!     .chat()
+//!     .send_cached(req, ResponseCache::enabled())
+//!     .await?;
+//!
+//! println!("status={:?} age={:?}s ttl={:?}s", cached.status, cached.age_secs, cached.ttl_secs);
+//!
+//! let completion = cached.value;   // the ChatCompletion itself
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let control = ResponseCache::enabled()
+//!     .ttl_secs(600)?     // 1..=86400, rejected outside that range
+//!     .clear();           // force-refresh: discard any existing entry
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # use futures_util::StreamExt;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//! #     .messages(vec![Message::user("hi")])
+//! #     .build();
+//! let mut cached = client
+//!     .chat()
+//!     .stream_cached(req, ResponseCache::enabled())
+//!     .await?;
+//!
+//! println!("cache: {:?}", cached.status);          // known before any token arrives
+//! while let Some(chunk) = cached.value.next().await { /* ... */ }
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ## Handle errors (`handle-errors.md`)
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//! #     .messages(vec![Message::user("hi")])
+//! #     .build();
+//! use airsdk_openrouter::error::Error;
+//!
+//! match client.chat().send(req).await {
+//!     Ok(completion) => { /* ... */ }
+//!
+//!     Err(Error::RateLimit { retry_after }) => {
+//!         // 429. retry_after is Some only when the server sent Retry-After.
+//!     }
+//!     Err(Error::Moderation { reasons, provider_name, .. }) => {
+//!         // 403 with moderation metadata. Your input was flagged — do not retry.
+//!         eprintln!("blocked by {provider_name}: {reasons:?}");
+//!     }
+//!     Err(Error::Provider { provider_name, raw }) => {
+//!         // Upstream provider error passed through. `raw` is the provider's payload.
+//!         eprintln!("{provider_name} said: {raw}");
+//!     }
+//!     Err(Error::Api { status, code, message, .. }) => {
+//!         // Any other non-2xx with a decodable error envelope.
+//!         eprintln!("api {status}/{code}: {message}");
+//!     }
+//!     Err(Error::UndecodableApiError { status, detail }) => {
+//!         // Non-2xx whose body was not a recognised envelope — a proxy or an
+//!         // HTML error page, usually. `detail` is the raw body text.
+//!     }
+//!     Err(Error::Transport(e)) => {
+//!         // Network, TLS, timeout, or body-framing failure.
+//!     }
+//!     Err(Error::Stream(msg)) => {
+//!         // SSE framing failure or a mid-stream error event.
+//!     }
+//!     Err(Error::Serde { context, source }) => {
+//!         // The SDK could not encode the request or decode the response.
+//!         // `context` names the type: "ChatRequest", "ChatCompletion", "StreamChunk", …
+//!     }
+//!     Err(Error::InvalidRequest(msg)) => {
+//!         // Rejected before the network: bad URL join, unbuildable HTTP request.
+//!     }
+//!     Err(Error::Build(e)) => { /* client construction failed */ }
+//! #     _ => {}
+//! }
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! use std::time::Duration;
+//!
+//! async fn send_with_retry<T: airsdk_openrouter::transport::HttpTransport>(
+//!     client: &airsdk_openrouter::Client<T>,
+//!     req: airsdk_openrouter::ChatRequest,
+//!     max_attempts: u32,
+//! ) -> Result<airsdk_openrouter::ChatCompletion, Error> {
+//!     let mut backoff = Duration::from_millis(500);
+//!
+//!     for attempt in 1..=max_attempts {
+//!         match client.chat().send(req.clone()).await {
+//!             Ok(c) => return Ok(c),
+//!             Err(e) if e.is_retryable() && attempt < max_attempts => {
+//!                 let delay = e.retry_after().unwrap_or(backoff);
+//!                 tokio::time::sleep(delay).await;
+//!                 backoff *= 2;
+//!             }
+//!             Err(e) => return Err(e),
+//!         }
+//!     }
+//!     unreachable!("loop returns on the final attempt")
+//! }
+//! ```
+//!
+//! ## Browse the model catalog (`browse-the-model-catalog.md`)
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! use airsdk_openrouter::prelude::*;
+//!
+//! let models = client.models().list().await?;
+//! println!("catalog has {} models", models.len());
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let models = client.models().list().await?;
+//! for m in &models {
+//!     println!(
+//!         "{:<40} {:>8} ctx   prompt {}/tok",
+//!         m.id.as_str(),
+//!         m.context_length,
+//!         m.pricing.prompt.as_str(),
+//!     );
+//! }
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let models = client.models().list().await?;
+//! let p = &models[0].pricing;
+//! p.prompt.as_str();   // "0.0000003" — exactly what the server sent
+//! p.prompt.to_f64();   // 3e-7 — convenient, lossy
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let models = client.models().list().await?;
+//! let cacheable: Vec<_> = models
+//!     .iter()
+//!     .filter(|m| m.pricing.input_cache_read.is_some())
+//!     .map(|m| m.id.as_str())
+//!     .collect();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let models = client.models().list().await?;
+//! let long_context: Vec<_> = models
+//!     .iter()
+//!     .filter(|m| m.context_length >= 200_000)
+//!     .collect();
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ## Test with a mock transport (`test-with-a-mock-transport.md`)
+//!
+//! ```rust,no_run
+//! use bytes::Bytes;
+//! use futures_core::Stream;
+//! use http::{Request, Response, StatusCode};
+//! use std::pin::Pin;
+//! use std::task::{Context, Poll};
+//!
+//! use airsdk_openrouter::transport::{BodyStream, Transport, TransportError};
+//!
+//! /// Replays one canned response, whatever the request.
+//! struct CannedTransport {
+//!     status: StatusCode,
+//!     body: &'static [u8],
+//! }
+//!
+//! /// A BodyStream that yields its payload once, then ends.
+//! fn body_from(payload: &'static [u8]) -> BodyStream {
+//!     struct Once(Option<Bytes>);
+//!     impl Stream for Once {
+//!         type Item = Result<Bytes, TransportError>;
+//!         fn poll_next(mut self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+//!             Poll::Ready(self.0.take().map(Ok))
+//!         }
+//!     }
+//!     Box::pin(Once(Some(Bytes::from_static(payload))))
+//! }
+//!
+//! #[async_trait::async_trait]
+//! impl Transport for CannedTransport {
+//!     type Request = Request<Bytes>;
+//!     type Response = Response<BodyStream>;
+//!     type Error = TransportError;
+//!
+//!     async fn send(&self, _req: Request<Bytes>) -> Result<Response<BodyStream>, TransportError> {
+//!         let mut resp = Response::new(body_from(self.body));
+//!         *resp.status_mut() = self.status;
+//!         Ok(resp)
+//!     }
+//! }
+//! ```
+//!
+//! ```rust,no_run
+//! # use bytes::Bytes;
+//! # use http::{Request, Response};
+//! # use airsdk_openrouter::transport::{BodyStream, Transport, TransportError};
+//! # struct CannedTransport {
+//! #     status: http::StatusCode,
+//! #     body: &'static [u8],
+//! # }
+//! # fn body_from(payload: &'static [u8]) -> BodyStream {
+//! #     struct Once(Option<Bytes>);
+//! #     impl futures_core::Stream for Once {
+//! #         type Item = Result<Bytes, TransportError>;
+//! #         fn poll_next(mut self: std::pin::Pin<&mut Self>, _cx: &mut std::task::Context<'_>) -> std::task::Poll<Option<Self::Item>> {
+//! #             std::task::Poll::Ready(self.0.take().map(Ok))
+//! #         }
+//! #     }
+//! #     Box::pin(Once(Some(Bytes::from_static(payload))))
+//! # }
+//! #[async_trait::async_trait]
+//! impl Transport for CannedTransport {
+//!     type Request = Request<Bytes>;
+//!     type Response = Response<BodyStream>;
+//!     type Error = TransportError;
+//!
+//!     async fn send(&self, req: Request<Bytes>) -> Result<Response<BodyStream>, TransportError> {
+//!         assert_eq!(req.method(), http::Method::POST);
+//!         assert!(req.uri().to_string().ends_with("/chat/completions"));
+//!
+//!         let auth = req.headers().get("authorization").unwrap().to_str().unwrap();
+//!         assert!(auth.starts_with("Bearer "));
+//!
+//!         let sent: serde_json::Value = serde_json::from_slice(req.body()).unwrap();
+//!         assert_eq!(sent["model"], "openai/gpt-4o");
+//!         assert!(sent.get("stream").is_none(), "non-streaming send must omit the flag");
+//!
+//!         let mut resp = Response::new(body_from(self.body));
+//!         *resp.status_mut() = self.status;
+//!         Ok(resp)
+//!     }
+//! }
+//! ```
+//!
+//! ```rust,no_run
+//! # use bytes::Bytes;
+//! # use http::{Request, Response, StatusCode};
+//! # use futures_core::Stream;
+//! # use std::pin::Pin;
+//! # use std::task::{Context, Poll};
+//! # use airsdk_openrouter::transport::{BodyStream, Transport, TransportError};
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # struct CannedTransport {
+//! #     status: StatusCode,
+//! #     body: &'static [u8],
+//! # }
+//! # fn body_from(payload: &'static [u8]) -> BodyStream {
+//! #     struct Once(Option<Bytes>);
+//! #     impl Stream for Once {
+//! #         type Item = Result<Bytes, TransportError>;
+//! #         fn poll_next(mut self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+//! #             Poll::Ready(self.0.take().map(Ok))
+//! #         }
+//! #     }
+//! #     Box::pin(Once(Some(Bytes::from_static(payload))))
+//! # }
+//! # #[async_trait::async_trait]
+//! # impl Transport for CannedTransport {
+//! #     type Request = Request<Bytes>;
+//! #     type Response = Response<BodyStream>;
+//! #     type Error = TransportError;
+//! #     async fn send(&self, _req: Request<Bytes>) -> Result<Response<BodyStream>, TransportError> {
+//! #         let mut resp = Response::new(body_from(self.body));
+//! #         *resp.status_mut() = self.status;
+//! #         Ok(resp)
+//! #     }
+//! # }
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let transport = CannedTransport { status: StatusCode::OK, body: b"{}" };
+//! # let client = Client::builder_with_transport(transport).api_key(api_key).build()?;
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o")?)
+//! #     .messages(vec![Message::user("2+2?")])
+//! #     .build();
+//! let transport = CannedTransport {
+//!     status: StatusCode::TOO_MANY_REQUESTS,
+//!     body: br#"{"error":{"code":429,"message":"slow down"}}"#,
+//! };
+//! // ...
+//! let err = client.chat().send(req).await.unwrap_err();
+//! assert!(matches!(err, Error::RateLimit { .. }));
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust
+//! const SSE: &[u8] = concat!(
+//!     "data: {\"id\":\"g\",\"object\":\"chat.completion.chunk\",\"created\":1,",
+//!     "\"model\":\"x/y\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hel\"}}]}\n\n",
+//!     "data: {\"id\":\"g\",\"object\":\"chat.completion.chunk\",\"created\":1,",
+//!     "\"model\":\"x/y\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"lo\"}}]}\n\n",
+//!     "data: [DONE]\n\n",
+//! ).as_bytes();
+//! ```
+//!
+//! ```rust,no_run
+//! # use bytes::Bytes;
+//! # use futures_core::Stream;
+//! # use http::Response;
+//! # use std::pin::Pin;
+//! # use std::task::{Context, Poll};
+//! # use airsdk_openrouter::transport::{BodyStream, TransportError};
+//! # fn body_from(payload: &'static [u8]) -> BodyStream {
+//! #     struct Once(Option<Bytes>);
+//! #     impl Stream for Once {
+//! #         type Item = Result<Bytes, TransportError>;
+//! #         fn poll_next(mut self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+//! #             Poll::Ready(self.0.take().map(Ok))
+//! #         }
+//! #     }
+//! #     Box::pin(Once(Some(Bytes::from_static(payload))))
+//! # }
+//! # let mut resp: Response<BodyStream> = Response::new(body_from(b"{}"));
+//! resp.headers_mut().insert("x-openrouter-cache-status", "HIT".parse().unwrap());
+//! resp.headers_mut().insert("x-openrouter-cache-age", "12".parse().unwrap());
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//! #     .messages(vec![Message::user("hi")])
+//! #     .build();
+//! let out = client.chat().send_cached(req, ResponseCache::enabled()).await.unwrap();
+//! assert_eq!(out.status, CacheStatus::Hit);
+//! assert_eq!(out.age_secs, Some(12));
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! use airsdk_openrouter::transport::HttpTransport;
+//!
+//! async fn summarise<T: HttpTransport>(client: &Client<T>, text: &str) -> Result<String, Error> {
+//!     todo!()
+//! }
+//! ```
+//!
+//! ## Client and configuration (`client-and-config.md`)
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::types::ApiKey;
+//! pub enum Auth { Bearer(ApiKey) }
+//! ```
+//!
+//! ## Chat requests (`chat-requests.md`)
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! ChatRequest::builder()
+//!     .model(ModelId::custom("openai/gpt-4o")?)
+//!     .messages(vec![Message::user("hi")])
+//!     .build()
+//! # ;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ## Chat responses (`chat-responses.md`)
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! pub struct ToolCall {
+//!     pub id: ToolCallId,
+//!     pub r#type: ToolType,       // always Function
+//!     pub function: FunctionCall,
+//! }
+//!
+//! pub struct FunctionCall {
+//!     pub name: String,           // plain String, not FunctionName
+//!     pub arguments: String,      // raw JSON string, NOT a parsed object
+//! }
+//! ```
+//!
+//! ## Streaming (`streaming.md`)
+//!
+//! ```rust,no_run
+//! # use airsdk_openrouter::prelude::*;
+//! # use futures_util::StreamExt;
+//! # #[tokio::main]
+//! # async fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! # let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+//! # let client = Client::builder()?.api_key(api_key).build()?;
+//! # let req = ChatRequest::builder()
+//! #     .model(ModelId::custom("openai/gpt-4o-mini")?)
+//! #     .messages(vec![Message::user("hi")])
+//! #     .build();
+//! use futures_util::StreamExt;
+//!
+//! let mut text = String::new();
+//! let mut finish = None;
+//! let mut usage = None;
+//!
+//! let mut stream = client.chat().stream(req).await?;
+//! while let Some(item) = stream.next().await {
+//!     let chunk = item?;                       // terminal on Err — do not swallow
+//!     if let Some(c) = chunk.choices.first() {
+//!         if let Some(frag) = &c.delta.content {
+//!             text.push_str(frag);
+//!         }
+//!         if c.finish_reason.is_some() {
+//!             finish = c.finish_reason;
+//!         }
+//!     }
+//!     if chunk.usage.is_some() {
+//!         usage = chunk.usage;
+//!     }
+//! }
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! ## Caching (`caching.md`)
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! pub struct CacheControl {
+//!     pub kind: CacheKind,          // serialised under the key "type"
+//!     pub ttl: Option<CacheTtl>,    // omitted when None
+//! }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! pub struct Cached<T> {
+//!     pub value: T,
+//!     pub status: CacheStatus,
+//!     pub age_secs: Option<u32>,
+//!     pub ttl_secs: Option<u32>,
+//! }
+//! ```
+//!
+//! ## Tools and structured outputs (`tools-and-structured-outputs.md`)
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! pub struct Tool {
+//!     pub r#type: ToolType,
+//!     pub function: FunctionDef,
+//! }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! pub struct JsonSchemaConfig {
+//!     pub name: SchemaName,
+//!     pub strict: Option<SchemaStrictness>,
+//!     pub schema: serde_json::Value,
+//! }
+//! ```
+//!
+//! ## Models catalog (`models-catalog.md`)
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! pub struct Model {
+//!     pub id: ModelId,
+//!     pub name: String,
+//!     pub context_length: u64,
+//!     pub pricing: Pricing,
+//! }
+//! ```
+//!
+//! ```rust
+//! # use airsdk_openrouter::prelude::*;
+//! pub struct Pricing {
+//!     pub prompt: PricePerToken,
+//!     pub completion: PricePerToken,
+//!     pub input_cache_read: Option<PricePerToken>,
+//!     pub input_cache_write: Option<PricePerToken>,
+//!     pub image: Option<PricePerToken>,
+//!     pub web_search: Option<PricePerToken>,
+//!     pub internal_reasoning: Option<PricePerToken>,
+//!     pub audio: Option<PricePerToken>,
+//! }
+//! ```
+//!
+//! ## Errors (`errors.md`)
+//!
+//! ```rust
+//! pub enum Error { /* #[non_exhaustive] */ }
+//! ```
+//!
+//! ## Type-state builders (`type-state-builders.md`)
+//!
+//! ```rust,no_run
+//! mod sealed { pub trait Sealed {} }
+//! pub trait BuilderApiKeyState: sealed::Sealed {}
+//! ```
+//!
+//! ```rust,no_run
+//! # use std::{marker::PhantomData, time::Duration};
+//! # use airsdk_openrouter::prelude::*;
+//! # use airsdk_openrouter::types::BaseUrl;
+//! struct ClientBuilderFields {
+//!     api_key: Option<ApiKey>,
+//!     http_referer: Option<String>,
+//!     app_title: Option<String>,
+//!     timeout: Option<Duration>,
+//!     base_url: Option<BaseUrl>,
+//! }
+//!
+//! pub struct ClientBuilder<Key, T> {
+//!     fields: ClientBuilderFields,   // ← moved whole across the transition
+//!     transport: T,
+//!     _key: PhantomData<Key>,
+//! }
+//! ```
+//!
+//! ## Validated domain types (`validated-domain-types.md`)
+//!
+//! ```rust
+//! # use airsdk_openrouter::types::{InvalidBaseUrl, InvalidFunctionName, InvalidStopSequences};
+//! InvalidStopSequences::TooMany(5)     // "stop sequences must not exceed 4 (got 5)"
+//! # ;
+//! InvalidBaseUrl::UnsupportedScheme("ftp".into())
+//! # ;
+//! InvalidFunctionName::InvalidChar
+//! # ;
+//! ```
