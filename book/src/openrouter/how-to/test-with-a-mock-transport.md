@@ -15,7 +15,7 @@ Implement `airsdk_openrouter::transport::Transport` with the HTTP associated typ
 blanket impl in `http_transport` then grants `HttpTransport` automatically, so
 `Client::builder_with_transport` accepts it.
 
-```rust
+```rust,no_run
 use bytes::Bytes;
 use futures_core::Stream;
 use http::{Request, Response, StatusCode};
@@ -61,7 +61,7 @@ the same versions the crate uses.
 
 ## Drive a happy path
 
-```rust
+```text
 const HAPPY: &[u8] = br#"{"id":"gen-1","object":"chat.completion","created":1,
     "model":"openai/gpt-4o","choices":[{"index":0,
     "message":{"role":"assistant","content":"4"},"finish_reason":"stop"}],
@@ -93,19 +93,45 @@ Note `Client::builder_with_transport` is infallible — no `?` on that call.
 Because `send` receives the fully-built `Request<Bytes>`, your fake can inspect
 headers, method, URI, and body before answering:
 
-```rust
-async fn send(&self, req: Request<Bytes>) -> Result<Response<BodyStream>, TransportError> {
-    assert_eq!(req.method(), http::Method::POST);
-    assert!(req.uri().to_string().ends_with("/chat/completions"));
+```rust,no_run
+# use bytes::Bytes;
+# use http::{Request, Response};
+# use airsdk_openrouter::transport::{BodyStream, Transport, TransportError};
+# struct CannedTransport {
+#     status: http::StatusCode,
+#     body: &'static [u8],
+# }
+# fn body_from(payload: &'static [u8]) -> BodyStream {
+#     struct Once(Option<Bytes>);
+#     impl futures_core::Stream for Once {
+#         type Item = Result<Bytes, TransportError>;
+#         fn poll_next(mut self: std::pin::Pin<&mut Self>, _cx: &mut std::task::Context<'_>) -> std::task::Poll<Option<Self::Item>> {
+#             std::task::Poll::Ready(self.0.take().map(Ok))
+#         }
+#     }
+#     Box::pin(Once(Some(Bytes::from_static(payload))))
+# }
+#[async_trait::async_trait]
+impl Transport for CannedTransport {
+    type Request = Request<Bytes>;
+    type Response = Response<BodyStream>;
+    type Error = TransportError;
 
-    let auth = req.headers().get("authorization").unwrap().to_str().unwrap();
-    assert!(auth.starts_with("Bearer "));
+    async fn send(&self, req: Request<Bytes>) -> Result<Response<BodyStream>, TransportError> {
+        assert_eq!(req.method(), http::Method::POST);
+        assert!(req.uri().to_string().ends_with("/chat/completions"));
 
-    let sent: serde_json::Value = serde_json::from_slice(req.body()).unwrap();
-    assert_eq!(sent["model"], "openai/gpt-4o");
-    assert!(sent.get("stream").is_none(), "non-streaming send must omit the flag");
+        let auth = req.headers().get("authorization").unwrap().to_str().unwrap();
+        assert!(auth.starts_with("Bearer "));
 
-    // ... return a canned response
+        let sent: serde_json::Value = serde_json::from_slice(req.body()).unwrap();
+        assert_eq!(sent["model"], "openai/gpt-4o");
+        assert!(sent.get("stream").is_none(), "non-streaming send must omit the flag");
+
+        let mut resp = Response::new(body_from(self.body));
+        *resp.status_mut() = self.status;
+        Ok(resp)
+    }
 }
 ```
 
@@ -114,7 +140,48 @@ async fn send(&self, req: Request<Bytes>) -> Result<Response<BodyStream>, Transp
 Return a non-2xx status with an error envelope and check that it routes to the
 variant you expect:
 
-```rust
+```rust,no_run
+# use bytes::Bytes;
+# use http::{Request, Response, StatusCode};
+# use futures_core::Stream;
+# use std::pin::Pin;
+# use std::task::{Context, Poll};
+# use airsdk_openrouter::transport::{BodyStream, Transport, TransportError};
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# struct CannedTransport {
+#     status: StatusCode,
+#     body: &'static [u8],
+# }
+# fn body_from(payload: &'static [u8]) -> BodyStream {
+#     struct Once(Option<Bytes>);
+#     impl Stream for Once {
+#         type Item = Result<Bytes, TransportError>;
+#         fn poll_next(mut self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+#             Poll::Ready(self.0.take().map(Ok))
+#         }
+#     }
+#     Box::pin(Once(Some(Bytes::from_static(payload))))
+# }
+# #[async_trait::async_trait]
+# impl Transport for CannedTransport {
+#     type Request = Request<Bytes>;
+#     type Response = Response<BodyStream>;
+#     type Error = TransportError;
+#     async fn send(&self, _req: Request<Bytes>) -> Result<Response<BodyStream>, TransportError> {
+#         let mut resp = Response::new(body_from(self.body));
+#         *resp.status_mut() = self.status;
+#         Ok(resp)
+#     }
+# }
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let transport = CannedTransport { status: StatusCode::OK, body: b"{}" };
+# let client = Client::builder_with_transport(transport).api_key(api_key).build()?;
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o")?)
+#     .messages(vec![Message::user("2+2?")])
+#     .build();
 let transport = CannedTransport {
     status: StatusCode::TOO_MANY_REQUESTS,
     body: br#"{"error":{"code":429,"message":"slow down"}}"#,
@@ -122,6 +189,8 @@ let transport = CannedTransport {
 // ...
 let err = client.chat().send(req).await.unwrap_err();
 assert!(matches!(err, Error::RateLimit { .. }));
+# Ok(())
+# }
 ```
 
 The full routing table is in
@@ -149,26 +218,55 @@ Collect the deltas and assert you got `"Hello"`, then assert the next poll is
 
 Set the response headers your fake returns and check they land on the envelope:
 
-```rust
+```rust,no_run
+# use bytes::Bytes;
+# use futures_core::Stream;
+# use http::Response;
+# use std::pin::Pin;
+# use std::task::{Context, Poll};
+# use airsdk_openrouter::transport::{BodyStream, TransportError};
+# fn body_from(payload: &'static [u8]) -> BodyStream {
+#     struct Once(Option<Bytes>);
+#     impl Stream for Once {
+#         type Item = Result<Bytes, TransportError>;
+#         fn poll_next(mut self: Pin<&mut Self>, _cx: &mut Context<'_>) -> Poll<Option<Self::Item>> {
+#             Poll::Ready(self.0.take().map(Ok))
+#         }
+#     }
+#     Box::pin(Once(Some(Bytes::from_static(payload))))
+# }
+# let mut resp: Response<BodyStream> = Response::new(body_from(b"{}"));
 resp.headers_mut().insert("x-openrouter-cache-status", "HIT".parse().unwrap());
 resp.headers_mut().insert("x-openrouter-cache-age", "12".parse().unwrap());
 ```
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini")?)
+#     .messages(vec![Message::user("hi")])
+#     .build();
 let out = client.chat().send_cached(req, ResponseCache::enabled()).await.unwrap();
 assert_eq!(out.status, CacheStatus::Hit);
 assert_eq!(out.age_secs, Some(12));
+# Ok(())
+# }
 ```
 
 ## Keeping your code testable
 
 Write functions generic over the transport rather than pinning `DefaultClient`:
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
 use airsdk_openrouter::transport::HttpTransport;
 
 async fn summarise<T: HttpTransport>(client: &Client<T>, text: &str) -> Result<String, Error> {
-    // ...
+    todo!()
 }
 ```
 

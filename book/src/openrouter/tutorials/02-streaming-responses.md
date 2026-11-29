@@ -26,16 +26,32 @@ it for you when you call `stream()`, and the field is not part of the builder
 surface.
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 let req = ChatRequest::builder()
     .model(ModelId::custom("openai/gpt-4o-mini")?)
     .messages(vec![Message::user("Count from one to five.")])
     .build();
+# Ok(())
+# }
 ```
 
 ## Step 3 — Call `stream` instead of `send`
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini")?)
+#     .messages(vec![Message::user("Count from one to five.")])
+#     .build();
 let mut stream = client.chat().stream(req).await?;
+# Ok(())
+# }
 ```
 
 The `await` here resolves once the response **headers** arrive, not once the
@@ -49,7 +65,19 @@ succeeded.
 Each item is a `Result<StreamChunk, Error>`. A chunk carries a `delta` — a
 *fragment* of the message, not a whole one — so you append rather than replace.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# use futures_util::StreamExt;
+# use std::io::Write as _;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini")?)
+#     .messages(vec![Message::user("Count from one to five.")])
+#     .build();
+# let mut stream = client.chat().stream(req).await?;
 while let Some(chunk) = stream.next().await {
     let chunk = chunk?;
     if let Some(choice) = chunk.choices.first() {
@@ -60,6 +88,8 @@ while let Some(chunk) = stream.next().await {
     }
 }
 println!();
+# Ok(())
+# }
 ```
 
 `flush` matters: `print!` without a newline sits in the line buffer, and the
@@ -84,7 +114,18 @@ loop that swallows the error and keeps polling terminates immediately anyway.
 Only the final chunk carries `usage`. If you want token counts from a streaming
 call, capture them as you go:
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# use futures_util::StreamExt;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini")?)
+#     .messages(vec![Message::user("Count from one to five.")])
+#     .build();
+# let mut stream = client.chat().stream(req).await?;
 let mut total = None;
 while let Some(chunk) = stream.next().await {
     let chunk = chunk?;
@@ -92,11 +133,13 @@ while let Some(chunk) = stream.next().await {
         total = Some(u.total_tokens);
     }
 }
+# Ok(())
+# }
 ```
 
 ## The whole program
 
-```rust
+```rust,no_run
 use std::io::Write;
 
 use futures_util::StreamExt;

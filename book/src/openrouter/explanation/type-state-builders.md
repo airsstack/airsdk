@@ -9,7 +9,7 @@ field never produces a value to check.
 
 The conventional Rust builder collects `Option`s and validates in `build()`:
 
-```rust
+```text
 pub fn build(self) -> Result<Client, BuildError> {
     let api_key = self.api_key.ok_or(BuildError::MissingApiKey)?;
     // ...
@@ -24,7 +24,7 @@ a typo. The compiler knew, and said nothing.
 The builder carries a type parameter for each required field, inhabited by one
 of two marker types:
 
-```rust
+```text
 pub struct ClientBuilder<Key, T> where Key: BuilderApiKeyState, T: HttpTransport
 
 pub struct Missing;
@@ -33,7 +33,7 @@ pub struct Present;
 
 `build()` is implemented only on the `Present` state:
 
-```rust
+```text
 impl<T: HttpTransport> ClientBuilder<Missing, T> {
     pub fn api_key(self, key: ApiKey) -> ClientBuilder<Present, T> { /* ... */ }
 }
@@ -54,7 +54,7 @@ any `M`.
 
 ## The states are sealed
 
-```rust
+```rust,no_run
 mod sealed { pub trait Sealed {} }
 pub trait BuilderApiKeyState: sealed::Sealed {}
 ```
@@ -69,7 +69,7 @@ finite.
 A type-state transition returns a *different type*, so it has to reconstruct the
 builder. The naive version enumerates fields:
 
-```rust
+```text
 ClientBuilder {
     api_key: Some(key),
     http_referer: self.http_referer,
@@ -85,7 +85,10 @@ maddening to debug.
 
 The fix is to put every mutable field in one private non-generic struct:
 
-```rust
+```rust,no_run
+# use std::{marker::PhantomData, time::Duration};
+# use airsdk_openrouter::prelude::*;
+# use airsdk_openrouter::types::BaseUrl;
 struct ClientBuilderFields {
     api_key: Option<ApiKey>,
     http_referer: Option<String>,

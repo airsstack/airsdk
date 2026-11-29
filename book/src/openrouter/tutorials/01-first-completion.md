@@ -35,9 +35,14 @@ Two things happen here. `ApiKey::new` validates the key string and wraps it so
 it cannot be printed by accident. `Client::builder()` constructs the default
 `reqwest`-backed transport, which is why it returns a `Result`.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
 let client = Client::builder()?.api_key(api_key).build()?;
+# Ok(())
+# }
 ```
 
 Note the order: `build()` does not exist until `api_key` has been supplied. Try
@@ -52,10 +57,15 @@ explains the mechanism.
 compile-time rule applies to both. You may set them in either order.
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 let req = ChatRequest::builder()
     .model(ModelId::custom("openai/gpt-4o-mini")?)
     .messages(vec![Message::user("Say hi in one word.")])
     .build();
+# Ok(())
+# }
 ```
 
 `ChatRequest::builder().build()` is infallible — every value it holds was
@@ -66,8 +76,19 @@ already validated when you constructed it, so there is no error path left.
 `client.chat()` hands you a short-lived resource handle borrowing the client.
 Create it at the call site; there is no reason to store it.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini")?)
+#     .messages(vec![Message::user("Say hi in one word.")])
+#     .build();
 let completion = client.chat().send(req).await?;
+# Ok(())
+# }
 ```
 
 ## Step 6 — Read the response
@@ -75,7 +96,17 @@ let completion = client.chat().send(req).await?;
 `choices` is a `Vec`, and `content` is `Option<String>` because a tool-calling
 turn returns `null` content. Handle both rather than indexing blindly.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini")?)
+#     .messages(vec![Message::user("Say hi in one word.")])
+#     .build();
+# let completion = client.chat().send(req).await?;
 if let Some(choice) = completion.choices.first() {
     if let Some(text) = &choice.message.content {
         println!("{text}");
@@ -88,11 +119,13 @@ if let Some(usage) = &completion.usage {
         usage.prompt_tokens, usage.completion_tokens, usage.total_tokens
     );
 }
+# Ok(())
+# }
 ```
 
 ## The whole program
 
-```rust
+```rust,no_run
 use airsdk_openrouter::prelude::*;
 
 #[tokio::main]

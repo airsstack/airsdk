@@ -40,11 +40,17 @@ builder method.
 
 ### Minimal serialisation
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ChatRequest::builder()
     .model(ModelId::custom("openai/gpt-4o")?)
     .messages(vec![Message::user("hi")])
     .build()
+# ;
+# Ok(())
+# }
 ```
 
 ```json
@@ -55,7 +61,7 @@ Exactly two keys — every other field is absent.
 
 ## `ChatRequestBuilder<M, Ms>`
 
-```rust
+```text
 pub struct ChatRequestBuilder<M, Ms> where M: FieldState, Ms: FieldState
 ```
 
@@ -110,7 +116,7 @@ every constructor takes `impl Into<MessageContent>`.
 
 One variant:
 
-```rust
+```text
 ContentPart::Text { text: String, cache_control: Option<CacheControl> }
 ```
 

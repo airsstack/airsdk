@@ -17,6 +17,7 @@ for why they are separate, and
 ### `CacheControl`
 
 ```rust
+# use airsdk_openrouter::prelude::*;
 pub struct CacheControl {
     pub kind: CacheKind,          // serialised under the key "type"
     pub ttl: Option<CacheTtl>,    // omitted when None
@@ -96,6 +97,7 @@ returns `Result<Self, InvalidCacheTtlSeconds>`; `get() -> u32`.
 ### `Cached<T>`
 
 ```rust
+# use airsdk_openrouter::prelude::*;
 pub struct Cached<T> {
     pub value: T,
     pub status: CacheStatus,

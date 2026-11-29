@@ -34,7 +34,7 @@ one resource module and one method on `Client`, with nothing else touched.
 
 ## The transport is a generic parameter, never a trait object
 
-```rust
+```text
 pub struct Client<T> where T: HttpTransport
 ```
 
@@ -42,7 +42,7 @@ Not `Box<dyn HttpTransport>`. The consequence is that a client's transport is
 part of its type: `Client<ReqwestTransport>` and `Client<MyFake>` are different
 types, and functions that take a client should be generic:
 
-```rust
+```text
 async fn ask<T: HttpTransport>(client: &Client<T>, q: &str) -> Result<String, Error>
 ```
 

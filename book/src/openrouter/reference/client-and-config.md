@@ -2,7 +2,7 @@
 
 ## `Client<T>`
 
-```rust
+```text
 pub struct Client<T = DefaultTransportPlaceholder> where T: HttpTransport
 ```
 
@@ -33,7 +33,7 @@ in practice a TLS-backend initialisation failure — surfacing as
 
 ## `ClientBuilder<Key, T>`
 
-```rust
+```text
 pub struct ClientBuilder<Key, T> where Key: BuilderApiKeyState, T: HttpTransport
 ```
 
@@ -94,7 +94,8 @@ and pass it via `ReqwestTransport::from_client` +
 
 ## `Auth`
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::types::ApiKey;
 pub enum Auth { Bearer(ApiKey) }
 ```
 

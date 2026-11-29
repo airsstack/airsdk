@@ -34,7 +34,7 @@ pub enum Error { /* #[non_exhaustive] */ }
 
 ### `is_retryable()`
 
-```rust
+```text
 pub const fn is_retryable(&self) -> bool
 ```
 
@@ -47,7 +47,7 @@ pub const fn is_retryable(&self) -> bool
 
 ### `retry_after()`
 
-```rust
+```text
 pub const fn retry_after(&self) -> Option<Duration>
 ```
 

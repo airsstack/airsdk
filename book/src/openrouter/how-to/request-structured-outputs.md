@@ -8,6 +8,9 @@ There are two modes.
 The loosest constraint: valid JSON, no schema.
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 use airsdk_openrouter::prelude::*;
 
 let req = ChatRequest::builder()
@@ -15,6 +18,8 @@ let req = ChatRequest::builder()
     .messages(vec![Message::user("List three colours as a JSON array under key `colours`.")])
     .response_format(ResponseFormat::JsonObject)
     .build();
+# Ok(())
+# }
 ```
 
 Serialises to `{"response_format": {"type": "json_object"}}`.
@@ -23,7 +28,10 @@ Serialises to `{"response_format": {"type": "json_object"}}`.
 
 Supply a schema and, optionally, a strictness flag.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 use airsdk_openrouter::prelude::*;
 use serde_json::json;
 
@@ -44,6 +52,8 @@ let req = ChatRequest::builder()
     .messages(vec![Message::user("What is the weather in Paris?")])
     .response_format(ResponseFormat::JsonSchema(cfg))
     .build();
+# Ok(())
+# }
 ```
 
 Serialises to:
@@ -79,7 +89,27 @@ same rule as `FunctionName`.
 The crate does not decode structured output for you. The model's JSON arrives as
 a plain string in `message.content`:
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let schema = serde_json::json!({
+#     "type": "object",
+#     "properties": {
+#         "city": { "type": "string" },
+#         "temperature_c": { "type": "number" }
+#     },
+#     "required": ["city", "temperature_c"]
+# });
+# let mut cfg = JsonSchemaConfig::new(SchemaName::new("weather")?, schema);
+# cfg.strict = Some(SchemaStrictness::Strict);
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini")?)
+#     .messages(vec![Message::user("What is the weather in Paris?")])
+#     .response_format(ResponseFormat::JsonSchema(cfg))
+#     .build();
 #[derive(serde::Deserialize)]
 struct Weather { city: String, temperature_c: f64 }
 
@@ -88,6 +118,8 @@ let raw = completion.choices.first()
     .and_then(|c| c.message.content.as_deref())
     .ok_or("no content returned")?;
 let weather: Weather = serde_json::from_str(raw)?;
+# Ok(())
+# }
 ```
 
 Nothing in the SDK verifies the response against the schema you sent. Enforcement

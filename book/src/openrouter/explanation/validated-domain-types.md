@@ -10,7 +10,7 @@ why.
 
 The distinction is where the check lives relative to the type:
 
-```rust
+```text
 // validate: the invariant is a fact about the code path, not the value
 fn send(model: &str) -> Result<Completion, Error> {
     if model.is_empty() { return Err(...); }
@@ -37,9 +37,13 @@ Each newtype exports its rejection reason next to it — `ApiKey` /
 `InvalidStopSequences`. The error names the specific violation:
 
 ```rust
+# use airsdk_openrouter::types::{InvalidBaseUrl, InvalidFunctionName, InvalidStopSequences};
 InvalidStopSequences::TooMany(5)     // "stop sequences must not exceed 4 (got 5)"
+# ;
 InvalidBaseUrl::UnsupportedScheme("ftp".into())
+# ;
 InvalidFunctionName::InvalidChar
+# ;
 ```
 
 Compare with a single `BuildError::InvalidConfig("bad value")`, which tells the
@@ -99,7 +103,7 @@ Semantic flags are enums, not booleans:
 Each serialises to a bare JSON boolean via `as_bool()`, so the wire format is
 unchanged. What changes is the call site:
 
-```rust
+```text
 .allow_fallbacks(FallbackPolicy::Deny)   // reads as intent
 .allow_fallbacks(false)                  // reads as: false what?
 ```

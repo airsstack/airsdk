@@ -8,12 +8,18 @@ in any state, so they may come before or after `.api_key(...)`.
 OpenRouter uses `HTTP-Referer` and `X-Title` to attribute traffic to your app in
 its public rankings. Both are optional and neither is sent when unset.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
 let client = Client::builder()?
     .api_key(api_key)
     .http_referer("https://myapp.example")
     .app_title("My App")
     .build()?;
+# Ok(())
+# }
 ```
 
 They are attached to every request the client makes, on both endpoints.
@@ -22,11 +28,17 @@ They are attached to every request the client makes, on both endpoints.
 
 Use this for a local proxy, a recording server, or a staging gateway.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
 use airsdk_openrouter::types::BaseUrl;
 
 let base = BaseUrl::parse("http://127.0.0.1:8080/api/v1/")?;
 let client = Client::builder()?.api_key(api_key).base_url(base).build()?;
+# Ok(())
+# }
 ```
 
 `BaseUrl::parse` accepts only `http` and `https`; `file`, `data`, `ftp` and the
@@ -56,7 +68,11 @@ but nothing in the request path passes it to the transport, and the
 To enforce a wall-clock timeout, configure it on a `reqwest::Client` and supply
 that transport yourself:
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
 use std::time::Duration;
 use airsdk_openrouter::Client;
 use airsdk_openrouter::transport::ReqwestTransport;
@@ -69,6 +85,8 @@ let http = reqwest::Client::builder()
 let client = Client::builder_with_transport(ReqwestTransport::from_client(http))
     .api_key(api_key)
     .build()?;
+# Ok(())
+# }
 ```
 
 A timeout raised this way surfaces as
@@ -83,22 +101,29 @@ fail. Use it for a pre-tuned `reqwest::Client` (proxies, custom TLS roots,
 connection-pool settings, instrumentation), or for your own implementation of
 `airsdk_openrouter::transport::Transport` fixed to the HTTP associated types.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
 use airsdk_openrouter::transport::ReqwestTransport;
 
 let transport = ReqwestTransport::try_new_with_user_agent("my-app/1.0")?;
 let client = Client::builder_with_transport(transport).api_key(api_key).build()?;
+# Ok(())
+# }
 ```
 
 The transport is a **generic parameter**, not a trait object, so the resulting
 handle is `Client<MyTransport>` rather than `Client`. Functions that accept a
 client should be generic:
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
 use airsdk_openrouter::transport::HttpTransport;
 
 async fn ask<T: HttpTransport>(client: &Client<T>, q: &str) -> Result<String, Error> {
-    // ...
+    todo!()
 }
 ```
 
@@ -111,9 +136,19 @@ the default.
 every clone shares the same transport and connection pool. Clone freely across
 tasks rather than building a second client.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY").expect("set OPENROUTER_API_KEY")).expect("valid API key");
+# let client = Client::builder().expect("build client").api_key(api_key).build().expect("built client");
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini").expect("valid model"))
+#     .messages(vec![Message::user("hi")])
+#     .build();
 let worker = client.clone();
 tokio::spawn(async move { worker.chat().send(req).await });
+# }
 ```
 
 `client.ref_count()` reports how many handles currently share the state. It is a

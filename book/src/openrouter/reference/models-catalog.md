@@ -6,7 +6,7 @@
 
 Obtained from `Client::models()`. Borrows the client; do not construct directly.
 
-```rust
+```text
 pub async fn list(&self) -> Result<Vec<Model>, Error>
 ```
 
@@ -35,6 +35,7 @@ context string: a 2xx body that fails to decode reports
 ## `Model`
 
 ```rust
+# use airsdk_openrouter::prelude::*;
 pub struct Model {
     pub id: ModelId,
     pub name: String,
@@ -52,6 +53,7 @@ would fail to decode. `name` is the human-readable display name
 ## `Pricing`
 
 ```rust
+# use airsdk_openrouter::prelude::*;
 pub struct Pricing {
     pub prompt: PricePerToken,
     pub completion: PricePerToken,

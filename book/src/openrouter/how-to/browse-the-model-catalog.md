@@ -2,11 +2,18 @@
 
 `GET /models` returns every model OpenRouter can route to. One call, one method.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
 use airsdk_openrouter::prelude::*;
 
 let models = client.models().list().await?;
 println!("catalog has {} models", models.len());
+# Ok(())
+# }
 ```
 
 `list()` returns `Vec<Model>` — the contents of the response's `data` array,
@@ -14,7 +21,13 @@ with the envelope stripped.
 
 ## Read an entry
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let models = client.models().list().await?;
 for m in &models {
     println!(
         "{:<40} {:>8} ctx   prompt {}/tok",
@@ -23,6 +36,8 @@ for m in &models {
         m.pricing.prompt.as_str(),
     );
 }
+# Ok(())
+# }
 ```
 
 `Model` carries four fields: `id` (a validated `ModelId`), `name`,
@@ -33,10 +48,18 @@ for m in &models {
 `PricePerToken` preserves the wire representation exactly, because a price like
 `"0.0000003"` loses precision the moment it becomes an `f64`.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let models = client.models().list().await?;
 let p = &models[0].pricing;
 p.prompt.as_str();   // "0.0000003" — exactly what the server sent
 p.prompt.to_f64();   // 3e-7 — convenient, lossy
+# Ok(())
+# }
 ```
 
 `as_str()` for display, storage, and comparison; `to_f64()` when you are about to
@@ -57,21 +80,37 @@ only by models that expose them:
 
 ## Find models that support prompt caching
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let models = client.models().list().await?;
 let cacheable: Vec<_> = models
     .iter()
     .filter(|m| m.pricing.input_cache_read.is_some())
     .map(|m| m.id.as_str())
     .collect();
+# Ok(())
+# }
 ```
 
 ## Filter by context window
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let models = client.models().list().await?;
 let long_context: Vec<_> = models
     .iter()
     .filter(|m| m.context_length >= 200_000)
     .collect();
+# Ok(())
+# }
 ```
 
 ## What is not in the entry

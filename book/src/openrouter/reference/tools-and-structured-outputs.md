@@ -12,6 +12,7 @@ Module `chat::tool` (request side) and `chat::tool_call` (shared carrier).
 ### `Tool`
 
 ```rust
+# use airsdk_openrouter::prelude::*;
 pub struct Tool {
     pub r#type: ToolType,
     pub function: FunctionDef,
@@ -101,6 +102,7 @@ Hand-written `Serialize`.
 ### `JsonSchemaConfig`
 
 ```rust
+# use airsdk_openrouter::prelude::*;
 pub struct JsonSchemaConfig {
     pub name: SchemaName,
     pub strict: Option<SchemaStrictness>,

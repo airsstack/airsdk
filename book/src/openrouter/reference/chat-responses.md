@@ -95,6 +95,7 @@ so the wire shapes cannot drift apart. Both derive `Serialize` **and**
 `Deserialize`.
 
 ```rust
+# use airsdk_openrouter::prelude::*;
 pub struct ToolCall {
     pub id: ToolCallId,
     pub r#type: ToolType,       // always Function

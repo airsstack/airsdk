@@ -5,6 +5,9 @@ Everything is optional; an empty preferences object serialises to `{}` and
 changes nothing.
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 use airsdk_openrouter::prelude::*;
 
 let prefs = ProviderPreferences::builder()
@@ -17,6 +20,8 @@ let req = ChatRequest::builder()
     .messages(vec![Message::user("hi")])
     .provider(prefs)
     .build();
+# Ok(())
+# }
 ```
 
 This is a plain fluent builder, not a type-state one — nothing is required, so
@@ -28,12 +33,17 @@ Three list setters, each taking validated `ProviderSlug` values (non-empty, no
 whitespace):
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 use airsdk_openrouter::types::ProviderSlug;
 
 let prefs = ProviderPreferences::builder()
     .order(vec![ProviderSlug::new("anthropic")?, ProviderSlug::new("openai")?])
     .ignore(vec![ProviderSlug::new("some-provider")?])
     .build();
+# Ok(())
+# }
 ```
 
 | Setter | Effect |
@@ -48,9 +58,14 @@ By default OpenRouter falls back to another provider when the first choice
 fails. To forbid that:
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 let prefs = ProviderPreferences::builder()
     .allow_fallbacks(FallbackPolicy::Deny)
     .build();
+# Ok(())
+# }
 ```
 
 `FallbackPolicy::Deny` serialises to `false`, `Allow` to `true`. The API's
@@ -59,7 +74,12 @@ default when the field is absent is `true`.
 ## Sort the candidates
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 let prefs = ProviderPreferences::builder().sort(ProviderSort::Latency).build();
+# Ok(())
+# }
 ```
 
 | Variant | Wire | Sorts by |
@@ -78,6 +98,9 @@ enum above and nothing else.
 public and default to `None`; set only the ones you care about.
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 use airsdk_openrouter::types::Price;
 
 let mut mp = MaxPrice::new();
@@ -85,6 +108,8 @@ mp.prompt = Some(Price::new(1.0)?);
 mp.completion = Some(Price::new(3.0)?);
 
 let prefs = ProviderPreferences::builder().max_price(mp).build();
+# Ok(())
+# }
 ```
 
 | Field | Caps |
@@ -100,10 +125,15 @@ let prefs = ProviderPreferences::builder().max_price(mp).build();
 ## Set performance floors and ceilings
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 let prefs = ProviderPreferences::builder()
     .preferred_min_throughput(ThroughputFloor::new(50.0)?)   // tokens/second
     .preferred_max_latency(LatencyCeiling::new(2.0)?)        // seconds to first token
     .build();
+# Ok(())
+# }
 ```
 
 Both reject `NaN`, infinities, and negatives. Note these two types live in
@@ -112,10 +142,15 @@ Both reject `NaN`, infinities, and negatives. Note these two types live in
 ## Constrain data handling
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 let prefs = ProviderPreferences::builder()
     .data_collection(DataCollection::Deny)
     .zdr(ZeroDataRetention::Enabled)
     .build();
+# Ok(())
+# }
 ```
 
 `DataCollection` serialises to `"allow"` / `"deny"`. `ZeroDataRetention`
@@ -127,10 +162,15 @@ By default a provider that does not support a parameter you sent may simply
 ignore it. To route only to providers that honour every parameter in the
 request:
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 let prefs = ProviderPreferences::builder()
     .require_parameters(ParameterRequirement::Required)
     .build();
+# Ok(())
+# }
 ```
 
 Serialises to `true`. Pair it with
@@ -140,9 +180,14 @@ parameters, where a silently ignored field is worse than a routing failure.
 ## Restrict quantization
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 let prefs = ProviderPreferences::builder()
     .quantizations(vec![Quantization::Fp16, Quantization::Bf16])
     .build();
+# Ok(())
+# }
 ```
 
 Accepted levels: `Int4`, `Int8`, `Fp4`, `Fp6`, `Fp8`, `Fp16`, `Bf16`, `Fp32`,
@@ -154,6 +199,9 @@ Provider routing picks *who serves* a model. To fall back to a *different model*
 entirely, use the request-level `models` list:
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 let req = ChatRequest::builder()
     .model(ModelId::custom("openai/gpt-4o")?)
     .models(vec![
@@ -162,6 +210,8 @@ let req = ChatRequest::builder()
     ])
     .messages(vec![Message::user("hi")])
     .build();
+# Ok(())
+# }
 ```
 
 ## A note on booleans

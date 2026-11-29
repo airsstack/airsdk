@@ -18,7 +18,12 @@ You can use both at once. They do not interact.
 Attach a `cache_control` breakpoint to the content part that ends your stable
 prefix. Everything up to and including that part becomes cacheable upstream.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# use airsdk_openrouter::chat::ContentPart;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let long_instructions = String::from("placeholder");
 use airsdk_openrouter::prelude::*;
 use airsdk_openrouter::chat::ContentPart;
 
@@ -32,6 +37,8 @@ let req = ChatRequest::builder()
     .model(ModelId::custom("anthropic/claude-sonnet-4-5")?)
     .messages(vec![system, Message::user("First question.")])
     .build();
+# Ok(())
+# }
 ```
 
 `ContentPart::text(..)` is the same part without a breakpoint. A `Message` built
@@ -41,9 +48,13 @@ hang a breakpoint — use the `Vec<ContentPart>` form when you need one.
 ### Choose a TTL
 
 ```rust
+# use airsdk_openrouter::prelude::*;
 CacheControl::ephemeral()                       // {"type":"ephemeral"} — provider default
+# ;
 CacheControl::with_ttl(CacheTtl::FiveMinutes)   // {"type":"ephemeral","ttl":"5m"}
+# ;
 CacheControl::with_ttl(CacheTtl::OneHour)       // {"type":"ephemeral","ttl":"1h"}
+# ;
 ```
 
 ### Top-level form
@@ -51,19 +62,39 @@ CacheControl::with_ttl(CacheTtl::OneHour)       // {"type":"ephemeral","ttl":"1h
 Some providers (Anthropic direct) accept a single breakpoint for the whole
 request instead of per-part markers:
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let model = ModelId::custom("openai/gpt-4o-mini")?;
+# let messages = vec![Message::user("hi")];
 let req = ChatRequest::builder()
     .model(model)
     .messages(messages)
     .cache_control(CacheControl::with_ttl(CacheTtl::OneHour))
     .build();
+# Ok(())
+# }
 ```
 
 ### Confirm it worked
 
 The prompt cache reports through the usage block, not through headers:
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let model = ModelId::custom("openai/gpt-4o-mini")?;
+# let messages = vec![Message::user("hi")];
+# let req = ChatRequest::builder()
+#     .model(model)
+#     .messages(messages)
+#     .cache_control(CacheControl::with_ttl(CacheTtl::OneHour))
+#     .build();
+# let completion = client.chat().send(req).await?;
 if let Some(d) = completion.usage.as_ref().and_then(|u| u.prompt_tokens_details) {
     println!("cache reads:  {:?}", d.cached_tokens);
     println!("cache writes: {:?}", d.cache_write_tokens);
@@ -72,13 +103,24 @@ if let Some(discount) = completion.usage.as_ref().and_then(|u| u.cache_discount)
     // negative on the write that established the entry, positive on reads
     println!("cache discount: {discount}");
 }
+# Ok(())
+# }
 ```
 
 ## Edge cache: reuse a whole response
 
 Switch from `send` to `send_cached` and pass a `ResponseCache`.
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini")?)
+#     .messages(vec![Message::user("hi")])
+#     .build();
 let cached = client
     .chat()
     .send_cached(req, ResponseCache::enabled())
@@ -87,6 +129,8 @@ let cached = client
 println!("status={:?} age={:?}s ttl={:?}s", cached.status, cached.age_secs, cached.ttl_secs);
 
 let completion = cached.value;   // the ChatCompletion itself
+# Ok(())
+# }
 ```
 
 `Cached<T>` is a plain envelope: `value`, `status`, `age_secs`, `ttl_secs`.
@@ -94,9 +138,14 @@ let completion = cached.value;   // the ChatCompletion itself
 ### Control the entry
 
 ```rust
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
 let control = ResponseCache::enabled()
     .ttl_secs(600)?     // 1..=86400, rejected outside that range
     .clear();           // force-refresh: discard any existing entry
+# Ok(())
+# }
 ```
 
 | Builder | Header sent |
@@ -122,7 +171,17 @@ from "caching was off".
 
 ### Streaming works too
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# use futures_util::StreamExt;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini")?)
+#     .messages(vec![Message::user("hi")])
+#     .build();
 let mut cached = client
     .chat()
     .stream_cached(req, ResponseCache::enabled())
@@ -130,6 +189,8 @@ let mut cached = client
 
 println!("cache: {:?}", cached.status);          // known before any token arrives
 while let Some(chunk) = cached.value.next().await { /* ... */ }
+# Ok(())
+# }
 ```
 
 The cache headers arrive with the response headers, so you learn the outcome

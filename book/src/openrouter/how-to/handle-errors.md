@@ -5,7 +5,16 @@ on the variant; never parse the display string.
 
 ## Match the failure domain
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini")?)
+#     .messages(vec![Message::user("hi")])
+#     .build();
 use airsdk_openrouter::error::Error;
 
 match client.chat().send(req).await {
@@ -44,7 +53,10 @@ match client.chat().send(req).await {
         // Rejected before the network: bad URL join, unbuildable HTTP request.
     }
     Err(Error::Build(e)) => { /* client construction failed */ }
+#     _ => {}
 }
+# Ok(())
+# }
 ```
 
 `Error` is `#[non_exhaustive]`, so a `_` arm is required and new variants are not
@@ -67,7 +79,8 @@ decision. `Error::is_retryable()` is the signal:
 is `None` for every other variant, and `None` when the header used the HTTP-date
 form (which this API does not send).
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
 use std::time::Duration;
 
 async fn send_with_retry<T: airsdk_openrouter::transport::HttpTransport>(
@@ -113,7 +126,7 @@ The newtype rejection errors — `InvalidApiKey`, `InvalidModelId`,
 `Error`. They implement `std::error::Error`, but `?` will not convert them into
 `Error`, so this does not compile:
 
-```rust
+```text
 fn build() -> Result<ChatRequest, airsdk_openrouter::error::Error> {
     let model = ModelId::custom("openai/gpt-4o")?;   // ❌ InvalidModelId is not an Error variant
     // ...

@@ -95,7 +95,7 @@ came back. The envelope alone will not tell you.
 `chat::token_details` is a third module with "cache" in its vocabulary, and it
 is neither control surface — it is the *statistics* the prompt cache reports:
 
-```rust
+```text
 usage.prompt_tokens_details.cached_tokens        // reads
 usage.prompt_tokens_details.cache_write_tokens   // writes
 usage.cache_discount                             // negative on write, positive on read

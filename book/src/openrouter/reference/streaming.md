@@ -5,7 +5,7 @@ Streaming uses the same endpoint with `stream: true` in the body and
 
 ## Entry points
 
-```rust
+```text
 ChatResource::stream(&self, req: ChatRequest) -> Result<ChatStream, Error>
 ChatResource::stream_cached(&self, req: ChatRequest, cache: ResponseCache)
     -> Result<Cached<ChatStream>, Error>
@@ -20,7 +20,7 @@ a `ChatStream` means the request succeeded.
 
 ## `ChatStream`
 
-```rust
+```text
 impl Stream for ChatStream { type Item = Result<StreamChunk, Error>; }
 ```
 
@@ -87,7 +87,17 @@ incremental tool call; use `send` for tool-calling turns.
 
 ## Reassembling a message
 
-```rust
+```rust,no_run
+# use airsdk_openrouter::prelude::*;
+# use futures_util::StreamExt;
+# #[tokio::main]
+# async fn main() -> Result<(), Box<dyn std::error::Error>> {
+# let api_key = ApiKey::new(std::env::var("OPENROUTER_API_KEY")?)?;
+# let client = Client::builder()?.api_key(api_key).build()?;
+# let req = ChatRequest::builder()
+#     .model(ModelId::custom("openai/gpt-4o-mini")?)
+#     .messages(vec![Message::user("hi")])
+#     .build();
 use futures_util::StreamExt;
 
 let mut text = String::new();
@@ -109,6 +119,8 @@ while let Some(item) = stream.next().await {
         usage = chunk.usage;
     }
 }
+# Ok(())
+# }
 ```
 
 ## Body size

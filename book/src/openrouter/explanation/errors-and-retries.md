@@ -24,7 +24,7 @@ API.
 
 `Error` is a data enum, not a message carrier:
 
-```rust
+```text
 Error::RateLimit { retry_after: Option<Duration> }
 Error::Moderation { reasons, flagged_input, provider_name, model_slug }
 Error::Provider { provider_name, raw }
