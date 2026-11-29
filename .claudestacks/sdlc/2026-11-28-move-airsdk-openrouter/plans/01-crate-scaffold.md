@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 built-on: b5163abc185d
 ---
@@ -55,3 +55,15 @@ Cargo.lock                            — modify: regenerated, holds the member 
 - `cargo metadata --format-version 1 > /dev/null` succeeds (validates the workspace graph).
 - `cargo tree -d` reports no unexpected duplicates.
 - `grep -rni 'airsdk_openrouter\|airsdk-openrouter'` over `crates/airsdk-openrouter/` returns only the new manifest/README/CHANGELOG lines.
+
+## Review findings
+
+- fixed: declared `[[example]]` targets had no `examples/*.rs` files, so every workspace build/check/test failed manifest parse (exit 101) — 4 stub examples added in `d289892`, verified with `cargo build -p airsdk-openrouter`, `cargo test -p airsdk-openrouter --no-run`, `cargo check --workspace` (all exit 0).
+- fixed: `clippy::doc_markdown` on bare "OpenRouter" in `src/lib.rs:3` failed the clippy gate — backticked in `f6febe9`, `cargo clippy -p airsdk-openrouter --all-targets --all-features -- -D warnings` exits 0.
+- open: none.
+
+## Deviations
+
+- 2026-11-28: Task 1 created a doc-only `src/lib.rs` placeholder not listed in the plan's file list; cargo requires a lib target for workspace membership. Benign, no items introduced; plan 02 overwrites it with ported sources.
+- 2026-11-28: Plan proof gap — `cargo metadata` / `cargo tree -d` do not validate that declared `[[example]]` files exist, so they stayed green while all builds failed manifest parse. Suggest future scaffold plans add `cargo check -p <crate>` to Proof.
+- 2026-11-28: Board row at run start was not clean-clean (`plan 01 approved... execute 01` = expected NEXT pointer); noted, ran anyway per execute rule.

@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 depends-on: [01]
 built-on: b5163abc185d
@@ -53,3 +53,14 @@ crates/airsdk-openrouter/examples/ — create: 4 flat example targets (§2)
 
 - File-set parity (§2 counts) plus the §8 step-1 grep with exactly the enumerated exceptions.
 - `cargo test -p airsdk-openrouter --no-run` compiles `--all-targets` with zero warnings.
+
+## Review findings
+
+- pass, no blocking findings (review `14-core-reviewer-plan02.md`, diff `7f60771` + `08204f8`).
+- copy byte-exact: `diff -rq` clean for src/tests/examples vs upstream; 58 `.rs` files match the 49+8+4 set.
+- rename balanced (+139/-139), provider surface byte-identical, transport identity lines `:49,247,248` preserved.
+- open: none for this plan. Two known failures deferred to plan 03 (default-UA unit test asserting the old UA prefix; one trybuild `.stderr` column shift from the longer crate name, needs `TRYBUILD=overwrite`).
+
+## Deviations
+
+- 2026-11-28: incidental doc-only fix inside rename commit — backticked bare `OpenRouter` prose in `src/` doc lines (29 `doc_markdown` hits pre-existing in the copied tree) so clippy `-D warnings` stays green; follows the `f6febe9` lib.rs precedent, no behavior change.

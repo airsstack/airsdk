@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 depends-on: [02]
 built-on: b5163abc185d
@@ -63,3 +63,15 @@ crates/book-doctests/src/lib.rs                      — modify: transcribe port
 ## Proof
 
 - `cargo test -p airsdk-openrouter --test builder_compile` green; `mdbook build book/` green; `cargo test -p book-doctests` green.
+
+## Review findings
+
+- Tasks 1+2 ACCEPT, no new blockers (review `28-core-reviewer-plan04.md`).
+- Task 1: `9beb9ec` re-blessed 1 `.stderr` (positional col 76→80 + caret re-indent, zero wording change); `builder_compile` 2 passed.
+- Task 2: `1ea5b7a` added 26 files under `book/src/openrouter/`, zero old-identity residue; SUMMARY part added; `book/src/claude/` untouched; `mdbook build book/` green.
+- Task 3 BLOCKED, then UNBLOCKED via chapter-side readiness follow-up (author-approved): survey `01-explorer-survey.md` classified 94 blocks (A7 honest + B57 + C6 + D23); readiness commits `ef6f4f3` (chapters: `#` S1–S4 scaffolds, `no_run` marks, 20 D fenced `text`, D 17/56/61 rewritten, block 55 moved to `tests/`) + `8762f7b` (dev-deps `bytes`/`http`/`reqwest`/`serde` from workspace table); transcription `56a12fd` appended 73 doctests byte-verbatim (46 baseline + 73 = 119 green). Earlier STOP evidence kept at `27-core-coder-t3p4.md`.
+- open: none (review `06-core-reviewer-t3.md`: ACCEPT, no blocking).
+
+## Deviations
+
+- 2026-11-29: Task 3 recorded blocked instead of run — the plan assumed ported guide blocks transcribe cleanly (as in 01, where source chapters were already doctest-ready); the openrouter-rs guides never were. Follow-up authorized by the author the same day: survey → readiness (`ef6f4f3`, `8762f7b`) → transcription (`56a12fd`) → review ACCEPT. Plan 04 now complete.

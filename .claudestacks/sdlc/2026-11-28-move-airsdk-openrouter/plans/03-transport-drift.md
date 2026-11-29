@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 depends-on: [02]
 built-on: b5163abc185d
@@ -54,3 +54,14 @@ Makefile.toml                            — modify: drift-check task wiring (§
 
 - Placeholder diff of both transport dirs is empty; `default_user_agent_names_this_crate` passes.
 - Drift script exits 0 clean and non-zero on injected divergence; CI config parses (workflow runs it).
+
+## Review findings
+
+- approve, blocking: none (review `20-core-reviewer-plan03.md`; reviewer reproduced all proofs first-hand).
+- identity re-point: only doc comment + UA-test assertion changed; `concat!(env!("CARGO_PKG_NAME"), ...)` intact, wire value `airsdk-openrouter-transport/0.1.0`.
+- drift script covers exactly the two name spellings, fails on other diffs and file-set mismatch; make task + CI step wired.
+- open: none.
+
+## Deviations
+
+- none.

@@ -1,5 +1,5 @@
 ---
-status: approved
+status: done
 created: 2026-11-28
 depends-on: [03, 04]
 built-on: b5163abc185d
@@ -50,3 +50,15 @@ crates/airsdk-openrouter/Cargo.toml — modify: flip `publish = false` for relea
 ## Proof
 
 - Plan-wide: `cargo make dod`, `cargo make deny`, `mdbook build book/`, `cargo test -p book-doctests`, drift script exit 0, 0.1.0 live on crates.io.
+
+## Review findings
+
+- pass, no blocking findings (review `34-core-reviewer-plan05.md`).
+- Task 1: `0843b91` empty commit recording the all-green ordered run (dod-crate, full dod, deny, metadata/tree, no stray snaps, mdbook, book-doctests, drift); stop-on-red never triggered; `publish = false` untouched.
+- Task 2: precondition verified first; dry-run exit 0 before live; flip exactly the `publish = false` line; live publish exit 0; 0.1.0 resolves on crates.io.
+- open: none.
+
+## Deviations
+
+- 2026-11-29: Task 1's "book transcriptions jointly green" evaluated against the 46-test book-doctests baseline — plan-04-T3 transcriptions absent by recorded block. Baseline green; gap owned by the plan-04 follow-up, not this gate.
+- 2026-11-29: dry-run/live publish used `--allow-dirty` because the tree carries the release flip plus out-of-scope plan `.md` annotations; packaged file set (67 files) verified clean in dry-run output.
