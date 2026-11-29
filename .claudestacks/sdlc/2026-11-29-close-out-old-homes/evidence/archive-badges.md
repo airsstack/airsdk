@@ -10,13 +10,11 @@ Owner-confirmed `gh repo view --json isArchived` outputs, one per repo (spec §6
 
 Command: `gh repo view airsstack/claudestacks --json isArchived` → `isArchived: true`.
 
-## openrouter-rs — owner flip PENDING (OPEN)
+## openrouter-rs — recorded 2026-11-29 (CLOSED)
 
 ```json
-{"isArchived":false}
+{"isArchived":true}
 ```
 
-Command: `gh repo view airsstack/openrouter-rs --json isArchived` → `isArchived: false`
-(re-verified 2026-11-29 during execution). The archive flip is an owner-side action;
-file edits in this chain stand regardless. Re-run the command after the owner flips it
-and append the `true` output here to close the last gate.
+Command: `gh repo view airsstack/openrouter-rs --json isArchived` → `isArchived: true`
+(re-verified 2026-11-29 during plan 06 close-out; owner flip landed).

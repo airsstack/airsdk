@@ -1,5 +1,5 @@
 ---
-status: executing
+status: done
 created: 2026-11-29
 built-on: 9061a37b7dba
 ---
@@ -64,8 +64,10 @@ built-on: 9061a37b7dba
 
 - core-reviewer verdict: fix-list on ship gates only; recorded content passes. claudestacks `true` recorded; openrouter-rs still `false`.
 - Committed `evidence/archive-badges.md` in worktree (`d24faff`); no push. Plan stays `executing`.
+- 2026-11-29: close-out re-verified both badges owner-confirmed `true` (`airsstack/openrouter-rs` and `airsstack/claudestacks`); evidence now CLOSED for both repos, spec §6 badge rule holds, no reviewer re-open.
 
 ## Deviations
 
 - 2026-11-29: board at start read all six plans `approved` (clean); carried on per skill.
 - 2026-11-29: Task 2 BLOCKED — `gh repo view airsstack/openrouter-rs --json isArchived` → `false`, re-verified during execution. The flip is an owner-side action (spec §2 owner gate); file edits stand, chain stays open on this badge alone. Skill to clear: owner archive flip, then append the `true` output to `evidence/archive-badges.md` and flip this plan to `done`.
+- 2026-11-29: Task 2 UNBLOCKED — owner flip landed; `gh repo view airsstack/openrouter-rs --json isArchived` → `{"isArchived":true}`. Evidence updated to CLOSED, plan flipped executing→done.
