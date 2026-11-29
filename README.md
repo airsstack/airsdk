@@ -3,17 +3,15 @@
 **Thin, provider-specific Rust SDKs for the services an agentic software factory talks to: model
 providers first, cloud and infrastructure providers later.**
 
-> **Status: active.** `airsdk-claude` 0.1.0 is published on crates.io with [the airsdk book](https://airsstack.github.io/airsdk/) as its guide.
-> `airsdk-openrouter` still lives in its current repo until it moves.
+> **Status: active.** `airsdk-claude` 0.1.0 and `airsdk-openrouter` 0.1.0 are published on crates.io with [the airsdk book](https://airsstack.github.io/airsdk/) as their guide.
 
 Each SDK is its own crate, named `airsdk-<provider>`. Pick only the providers you use; no crate
 depends on another.
 
 | Crate | Provider | Status | Today |
 |---|---|---|---|
-| `airsdk-claude` | Anthropic Claude: the Messages API, and an Agent SDK client that drives the `claude` CLI | Here — [0.1.0](https://crates.io/crates/airsdk-claude) | `airsclaude` retired; [book](https://airsstack.github.io/airsdk/) |
-| `airsdk-openrouter` | OpenRouter: one client, many models | Moving here | [`openrouter-rs`](https://github.com/airsstack/openrouter-rs) (unpublished) |
-| `airsdk-<next>` | The next provider real work needs | Planned | — |
+| `airsdk-claude` | Anthropic Claude: the Messages API, and an Agent SDK client that drives the `claude` CLI | Ready — [0.1.0](https://crates.io/crates/airsdk-claude) | `airsclaude` retired; [book](https://airsstack.github.io/airsdk/) |
+| `airsdk-openrouter` | OpenRouter: one client, many models | Ready — [0.1.0](https://crates.io/crates/airsdk-openrouter) | `openrouter-rs` retired; [book](https://airsstack.github.io/airsdk/) |
 
 ```text
 airsdk/
@@ -41,7 +39,7 @@ crates.io can't rename a crate, so each move publishes under the new name first:
 
 ```text
 airsclaude    ──► published airsdk-claude 0.1.0 ──► airsclaude deleted (done)
-openrouter-rs ──► publish airsdk-openrouter (the openrouter-rs name on crates.io belongs to someone else)
+openrouter-rs ──► published airsdk-openrouter 0.1.0 (done; the openrouter-rs name on crates.io belongs to someone else)
 ```
 
 The old repositories are archived, never deleted.
