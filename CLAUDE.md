@@ -5,8 +5,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Status: active — `airsdk-claude` 0.1.0 published on crates.io
 
 `crates/airsdk-claude` is a published library (Messages API + Agent SDK client) with its book under
-`book/`. The old `airsclaude` crate is retired and deleted. `airsdk-openrouter` has not moved yet;
-that code still lives in its old home:
+`book/`. The old `airsclaude` crate is retired and deleted. `crates/airsdk-openrouter` is the
+moved OpenRouter SDK (chat · models), published as `airsdk-openrouter` 0.1.0; only archival of the
+old homes is pending:
 
 ```text
 ../openrouter-rs/crates/openrouter-rs/ ─► crates/airsdk-openrouter/ (never published; the
@@ -39,7 +40,7 @@ come later.
 - The airsclaude book chapters moved here with the crate (`book/`).
 - `openrouter-rs` pins its toolchain exactly because its `trybuild` fixtures assert verbatim rustc
   diagnostics. Keep that pin and the `.stderr` fixtures when it moves.
-- Archive claudestacks and openrouter-rs after the moves; never delete them.
+- claudestacks is archived and openrouter-rs archival is pending; never delete them.
 
 ## Commands
 
