@@ -1,0 +1,120 @@
+$ diff -ru claudestacks/crates/airsclaude/src/transport openrouter-rs/crates/openrouter-rs/src/transport
+# claudestacks HEAD 6e3a47d, openrouter-rs HEAD 632256a
+diff --color -ru claudestacks/crates/airsclaude/src/transport/body.rs openrouter-rs/crates/openrouter-rs/src/transport/body.rs
+--- claudestacks/crates/airsclaude/src/transport/body.rs	2026-10-15 08:09:15
++++ openrouter-rs/crates/openrouter-rs/src/transport/body.rs	2026-08-24 09:51:10
+@@ -19,7 +19,7 @@
+ /// # Examples
+ ///
+ /// ```no_run
+-/// use airsclaude::transport::BodyStream;
++/// use openrouter_rs::transport::BodyStream;
+ /// fn takes_stream(_s: BodyStream) {
+ ///     // obtained from HttpTransport::send
+ /// }
+diff --color -ru claudestacks/crates/airsclaude/src/transport/error.rs openrouter-rs/crates/openrouter-rs/src/transport/error.rs
+--- claudestacks/crates/airsclaude/src/transport/error.rs	2026-10-15 08:09:15
++++ openrouter-rs/crates/openrouter-rs/src/transport/error.rs	2026-08-24 09:51:21
+@@ -15,7 +15,7 @@
+ /// # Examples
+ ///
+ /// ```
+-/// use airsclaude::transport::TransportError;
++/// use openrouter_rs::transport::TransportError;
+ /// use std::time::Duration;
+ ///
+ /// assert!(TransportError::Network("connection refused".into()).is_retryable());
+diff --color -ru claudestacks/crates/airsclaude/src/transport/mod.rs openrouter-rs/crates/openrouter-rs/src/transport/mod.rs
+--- claudestacks/crates/airsclaude/src/transport/mod.rs	2026-10-15 08:09:15
++++ openrouter-rs/crates/openrouter-rs/src/transport/mod.rs	2026-08-24 15:49:24
+@@ -5,8 +5,8 @@
+ //! associated types are the `http` crate types); [`ReqwestTransport`] is the
+ //! concrete `reqwest`-backed implementer.
+ //!
+-//! Vendored from the `airs-transport` crate when this SDK moved to its own
+-//! repository. Boundary test for what belongs here: *does the code name a
++//! Carried in-tree rather than taken as a dependency, so the crate owns its
++//! whole stack. Boundary test for what belongs here: *does the code name a
+ //! provider, an endpoint, an API-key format, a model catalog, a sampling
+ //! range, or a wire error envelope?* If yes, it belongs in the SDK proper;
+ //! if no, it is eligible for this module.
+diff --color -ru claudestacks/crates/airsclaude/src/transport/reqwest_impl.rs openrouter-rs/crates/openrouter-rs/src/transport/reqwest_impl.rs
+--- claudestacks/crates/airsclaude/src/transport/reqwest_impl.rs	2026-10-15 08:09:15
++++ openrouter-rs/crates/openrouter-rs/src/transport/reqwest_impl.rs	2026-08-24 15:50:47
+@@ -20,7 +20,7 @@
+ /// # Examples
+ ///
+ /// ```
+-/// use airsclaude::transport::ReqwestTransport;
++/// use openrouter_rs::transport::ReqwestTransport;
+ /// let transport = ReqwestTransport::try_new().expect("transport built");
+ /// ```
+ #[derive(Debug, Clone)]
+@@ -31,9 +31,9 @@
+ impl ReqwestTransport {
+     /// Construct a transport whose `User-Agent` is supplied by the caller.
+     ///
+-    /// Consumer SDKs pass their own branded UA (e.g. `"airsclaude/0.1.0"`) so
+-    /// on-wire identification is preserved after the transport moved out of
+-    /// the SDK crate.
++    /// An application embedding this SDK passes its own branded UA
++    /// (e.g. `"my-app/1.0.0"`) so that on-wire identification names the
++    /// caller rather than the transport.
+     ///
+     /// # Errors
+     /// Returns [`TransportError::Build`] when the underlying `reqwest::Client`
+@@ -46,13 +46,17 @@
+             .map_err(|e| TransportError::Build(e.to_string()))
+     }
+ 
+-    /// Construct a transport with a default `airsclaude-transport/<version>` UA.
++    /// Construct a transport with a default `openrouter-rs-transport/<version>` UA.
+     ///
+     /// # Errors
+     /// Returns [`TransportError::Build`] when the underlying `reqwest::Client`
+     /// cannot initialize (typically a TLS-backend load failure).
+     pub fn try_new() -> Result<Self, TransportError> {
+-        Self::try_new_with_user_agent(concat!("airsclaude-transport/", env!("CARGO_PKG_VERSION")))
++        Self::try_new_with_user_agent(concat!(
++            env!("CARGO_PKG_NAME"),
++            "-transport/",
++            env!("CARGO_PKG_VERSION")
++        ))
+     }
+ 
+     /// Construct a transport from a caller-supplied `reqwest::Client`.
+@@ -63,7 +67,7 @@
+     /// # Examples
+     ///
+     /// ```
+-    /// use airsclaude::transport::ReqwestTransport;
++    /// use openrouter_rs::transport::ReqwestTransport;
+     /// let transport = ReqwestTransport::from_client(reqwest::Client::new());
+     /// ```
+     #[must_use]
+@@ -225,7 +229,24 @@
+     #[test]
+     fn constructors_build_a_client() {
+         assert!(ReqwestTransport::try_new().is_ok());
+-        assert!(ReqwestTransport::try_new_with_user_agent("airsclaude/0.0.0-test").is_ok());
++        assert!(ReqwestTransport::try_new_with_user_agent("test-agent/0.0.0").is_ok());
++    }
++
++    /// The default UA is built from `CARGO_PKG_NAME`, so it cannot go stale on
++    /// a rename. This pins the other half — that the name it produces is the
++    /// one `try_new`'s doc comment and `docs/reference/client-and-config.md`
++    /// promise a caller will see on the wire.
++    #[test]
++    fn default_user_agent_names_this_crate() {
++        let ua = concat!(
++            env!("CARGO_PKG_NAME"),
++            "-transport/",
++            env!("CARGO_PKG_VERSION")
++        );
++        assert!(
++            ua.starts_with("openrouter-rs-transport/"),
++            "default UA is `{ua}`, but the docs promise `openrouter-rs-transport/<version>`"
++        );
+     }
+ 
+     #[test]

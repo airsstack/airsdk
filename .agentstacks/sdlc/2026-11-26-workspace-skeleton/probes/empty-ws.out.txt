@@ -1,0 +1,39 @@
+cargo 1.94.1 (29ea6fb6a 2026-03-24)
+$ cargo fmt --all -- --check
+          Run rustfmt in check mode
+  -h, --help
+          Print help
+
+exit=1
+$ cargo clippy --workspace --all-targets --all-features -- -D warnings
+  failed to read `/private/tmp/claude-501/-Users-hiraq--herdr-worktrees-airsdk-setup-workspace-skeleton/18e31bbe-dd6e-400b-8ab8-23c323ada608/scratchpad/probe-empty-ws/crates/*/Cargo.toml`
+
+Caused by:
+  No such file or directory (os error 2)
+exit=101
+$ cargo doc --workspace --no-deps
+  failed to read `/private/tmp/claude-501/-Users-hiraq--herdr-worktrees-airsdk-setup-workspace-skeleton/18e31bbe-dd6e-400b-8ab8-23c323ada608/scratchpad/probe-empty-ws/crates/*/Cargo.toml`
+
+Caused by:
+  No such file or directory (os error 2)
+exit=101
+$ cargo test --workspace --all-targets --all-features
+  failed to read `/private/tmp/claude-501/-Users-hiraq--herdr-worktrees-airsdk-setup-workspace-skeleton/18e31bbe-dd6e-400b-8ab8-23c323ada608/scratchpad/probe-empty-ws/crates/*/Cargo.toml`
+
+Caused by:
+  No such file or directory (os error 2)
+exit=101
+$ cargo test --workspace --doc
+  failed to read `/private/tmp/claude-501/-Users-hiraq--herdr-worktrees-airsdk-setup-workspace-skeleton/18e31bbe-dd6e-400b-8ab8-23c323ada608/scratchpad/probe-empty-ws/crates/*/Cargo.toml`
+
+Caused by:
+  No such file or directory (os error 2)
+exit=101
+
+$ cargo fmt --all -- --check   (full stderr head; the tail above cut it)
+`cargo metadata` exited with an error: error: failed to load manifest for workspace member `/private/tmp/claude-501/-Users-hiraq--herdr-worktrees-airsdk-setup-workspace-skeleton/18e31bbe-dd6e-400b-8ab8-23c323ada608/scratchpad/probe-empty-ws/crates/*`
+referenced by workspace at `/private/tmp/claude-501/-Users-hiraq--herdr-worktrees-airsdk-setup-workspace-skeleton/18e31bbe-dd6e-400b-8ab8-23c323ada608/scratchpad/probe-empty-ws/Cargo.toml`
+
+Caused by:
+  failed to read `/private/tmp/claude-501/-Users-hiraq--herdr-worktrees-airsdk-setup-workspace-skeleton/18e31bbe-dd6e-400b-8ab8-23c323ada608/scratchpad/probe-empty-ws/crates/*/Cargo.toml`
+
