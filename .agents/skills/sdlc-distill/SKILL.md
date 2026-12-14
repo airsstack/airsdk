@@ -12,7 +12,7 @@ Read `## Review findings` across every chain's plans; when one category appears 
 different chains, propose one minimal edit to the project's guidance. Plan paths come from
 `./.muse/agentstacks/sdlc/references/artifact-chain.md`; the finding line shape
 (`category — description — where`) is owned by `execute`. This skill writes no chain artifact,
-creates nothing, flips no chain `status`, and never commits. If `.claudestacks/sdlc/` is absent or
+creates nothing, flips no chain `status`, and never commits. If `.agentstacks/sdlc/` is absent or
 no plan has findings, say so and stop.
 
 ## Read the corpus
@@ -21,9 +21,9 @@ Never read the plans yourself. Invoke `/core-context-handoff` for the protocol p
 spawn `sdlc-chain-reader`:
 
 ```
-glob: .claudestacks/sdlc/*/plans/*.md
+glob: .agentstacks/sdlc/*/plans/*.md
 heading: ## Review findings
-handoff: <TMPDIR>/claudestacks-sdlc-corpus-findings-<NN>.md
+handoff: <TMPDIR>/agentstacks-sdlc-corpus-findings-<NN>.md
 handoff-protocol: <the path /core-context-handoff gave you>
 ```
 

@@ -1,0 +1,4 @@
+cargo 1.94.1 (29ea6fb6a 2026-03-24)
+$ cargo run -q
+airsdk-claude-transport/0.1.0
+exit=0
