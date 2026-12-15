@@ -1,0 +1,28 @@
+[workspace]
+name   = "airsdk"
+entry  = "build.lua"
+out    = "out"
+config = 1
+
+# mdbook, mdbook-mermaid and tar run inside `sh -c`, so the ceiling constrains
+# only `sh`; they are listed as documentation, as agentstacks lists them.
+[ceiling]
+proc.run    = ["cargo", "sh", "rustc", "airsl", "mdbook", "mdbook-mermaid", "tar"]
+env.read    = ["HOME", "PATH"]
+env.unkeyed = ["HOME", "PATH"]
+fs.read     = ["."]
+fs.write    = ["out", ".buildl"]
+
+# A sandboxed action recompiles every dependency from scratch, so the gate gets
+# the same timeout as buildl's own workspace rather than the 10m default.
+[execution]
+timeout = "30m"
+
+[plugins.rust]
+github      = "airsstack/buildl"
+rev         = "plugin-rust-v0.2.1"
+dir         = "plugins/rust"
+proc.run    = ["sh", "rustc"]
+env.read    = ["HOME", "PATH"]
+env.unkeyed = ["HOME", "PATH"]
+network     = true
