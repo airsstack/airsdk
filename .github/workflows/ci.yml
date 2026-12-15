@@ -54,6 +54,11 @@ jobs:
       - name: Install airsl
         run: cargo install --locked airsl-cli --version 0.3.1
 
+      # The plugin's files live under .buildl/, which git ignores; fetch the
+      # rev buildl.lock pins before anything evaluates build.lua.
+      - name: Fetch buildl plugins
+        run: buildl plugins fetch
+
       # The gate, the same one a developer runs locally: `buildl test` with no
       # target runs every test — fmt-check, clippy, rustdoc, tests, doctests,
       # each with warnings as errors, plus the transport-drift check.

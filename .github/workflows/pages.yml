@@ -43,6 +43,11 @@ jobs:
       - name: Install buildl
         run: cargo install --locked buildl-cli --version 0.3.1
 
+      # Same as ci.yml: the plugin's files are gitignored, so fetch the
+      # buildl.lock rev before build.lua is evaluated.
+      - name: Fetch buildl plugins
+        run: buildl plugins fetch
+
       # The book site, built through build.lua like everything else. The target
       # packs the site into one archive; unpack it beside the sources for the
       # Pages artifact step.
