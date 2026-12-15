@@ -45,24 +45,31 @@ jobs:
       - name: Cache cargo registry and target dir
         uses: Swatinem/rust-cache@v2
 
-      - name: Install cargo-make
-        uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-make
+      # The binary lives in the `buildl-cli` crate. Pinned to the version the
+      # build files were proven on; bump together with the local toolchain.
+      - name: Install buildl
+        run: cargo install --locked buildl-cli --version 0.3.1
 
-      # One command, the same one a developer runs locally: fmt-check, clippy,
-      # rustdoc, tests, doctests — each with warnings as errors.
-      - name: cargo make dod
-        run: cargo make dod
+      # The transport-drift gate is Lua under airsl. Same pin discipline.
+      - name: Install airsl
+        run: cargo install --locked airsl-cli --version 0.3.1
 
-      # The same five steps scoped with `-p` to the workspace's one member.
-      - name: cargo make dod-crate airsdk-claude
-        run: cargo make dod-crate airsdk-claude
+      # The plugin's files live under .buildl/, which git ignores; fetch the
+      # rev buildl.lock pins before anything evaluates build.lua.
+      - name: Fetch buildl plugins
+        run: buildl plugins fetch
 
-      # ADR 0001 term 2: the two src/transport copies must stay identical apart
-      # from the crate rename. Same check developers run locally via make.
-      - name: cargo make transport-drift
-        run: cargo make transport-drift
+      # The gate, the same one a developer runs locally: `buildl test` with no
+      # target runs every test — fmt-check, clippy, rustdoc, tests, doctests,
+      # each with warnings as errors, plus the transport-drift check.
+      # --rerun skips the action cache so the verdict is always fresh.
+      - name: buildl test (Definition of Done)
+        run: buildl test --rerun
+
+      # The shipped crates as `cargo package` lays them out. The book ships
+      # from pages.yml; the gate above already compiled everything.
+      - name: buildl build (packaged crates)
+        run: buildl build //:airsdk-claude.crate //:airsdk-openrouter.crate
 
   deny:
     name: Supply chain

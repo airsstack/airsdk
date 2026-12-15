@@ -25,3 +25,7 @@ rustc-ice-*.txt
 
 # claudestacks subagent handoff reports (local only)
 .airsstack/
+
+# buildl outputs and state (as `cargo buildl init` writes them)
+/out/
+/.buildl/

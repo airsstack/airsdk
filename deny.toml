@@ -1,12 +1,12 @@
 #
 # cargo-deny policy for the airsdk workspace.
 #
-#   cargo make deny        # all four checks
+#   cargo deny check       # all four checks
 #   cargo deny check bans  # one of them
 #
 # Four independent checks: security advisories, license acceptability, dependency
-# bans/duplicates, and source registries. `deny` is not part of `dod`; run it
-# separately.
+# bans/duplicates, and source registries. `deny` is not part of the gate
+# (`buildl test`); run it separately.
 #
 # Install: cargo install --locked cargo-deny
 #

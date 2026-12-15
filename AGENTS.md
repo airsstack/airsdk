@@ -44,18 +44,20 @@ come later.
 
 ## Commands
 
-The workspace uses the airsstack gate shared by every Rust project
-(`cargo install --locked cargo-make cargo-deny`):
+The workspace builds and gates through buildl
+(`cargo install --locked buildl-cli cargo-deny`; CI pins buildl-cli to 0.3.1):
 
 ```bash
-cargo make dod                 # Definition of Done: fmt-check, clippy, rustdoc, tests, doctests (warnings = errors)
-cargo make dod-crate <crate>   # the same steps scoped with -p
-cargo make fmt                 # the only task that rewrites the tree
-cargo make deny                # cargo-deny; deliberately not part of dod
+buildl test                  # Definition of Done: fmt-check, clippy, rustdoc, tests, doctests (warnings = errors), plus transport-drift
+buildl test //:clippy        # a single gate step
+buildl build                 # artifacts: book.tgz and the packaged crates
+buildl plan                  # what a build would run, and why (runs nothing)
+cargo fmt --all              # rewrite formatting in place (the only step that mutates the tree; buildl cannot)
+cargo deny check             # supply-chain checks; deliberately not part of the gate
 cargo test -p <crate> <path::to::test> [-- --exact]   # one test
 ```
 
-A run short of `cargo make dod` counts as iteration, not a green result. The source of truth for the
+A run short of `buildl test` counts as iteration, not a green result. The source of truth for the
 gate is the `guideline-rust-guidelines` skill. Toolchain 1.94.1. Workspace lints:
 `unsafe_code = "forbid"`, `unwrap_used` denied, pedantic + nursery clippy. These are libraries, so
 no dist release is planned.

@@ -1,0 +1,17 @@
+# The `rust` plugin reads every file below the root for its targets, so paths
+# nothing reads are excluded here; without this, editing any of them would
+# rebuild the plugin's targets. Hand-written targets declare precise input
+# lists and are unaffected. `target` is cargo's own output.
+#
+# `book/` stays readable on purpose: `//:book.tgz` needs it, and an ignored
+# input is refused. The price is that editing the book reruns the plugin's
+# test targets (their inputs are the whole tree); the gate's other targets
+# declare precise lists and stay cached.
+target
+.git
+.agents
+.agentstacks
+.claude
+.claudestacks
+.muse
+.github
