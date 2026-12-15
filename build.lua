@@ -47,16 +47,19 @@ b.target("book.tgz", {
 -- Each published crate as `cargo package` lays it out, one file per crate.
 -- `--no-verify` skips the verification rebuild (the gate already compiles
 -- everything); `book-doctests` has `publish = false`, so cargo would refuse to
--- package it and it has no target here.
+-- package it and it has no target here. Inputs are the whole tree, not just
+-- the packaged crate: `cargo package -p` still resolves the workspace, and a
+-- member manifest with autodiscovered targets fails to parse when its src/
+-- is absent from the sandbox.
 b.target("airsdk-claude.crate", {
-  inputs = { cargo_files, member_manifests, b.sources("crates/airsdk-claude/**/*") },
+  inputs = gate_inputs,
   env = cargo_env,
   network = true,
   run = { "sh", "-c", "cargo package -p airsdk-claude --no-verify && cp target/package/airsdk-claude-*.crate $out" },
 })
 
 b.target("airsdk-openrouter.crate", {
-  inputs = { cargo_files, member_manifests, b.sources("crates/airsdk-openrouter/**/*") },
+  inputs = gate_inputs,
   env = cargo_env,
   network = true,
   run = { "sh", "-c", "cargo package -p airsdk-openrouter --no-verify && cp target/package/airsdk-openrouter-*.crate $out" },
